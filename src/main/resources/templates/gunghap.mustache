@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 궁합</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+/* 태어난 시: '모름'이면 비활성(디자인의 회색 상태), 아니면 일반 입력칸 */
+#gh-time{flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid #C2A68C;border-radius:4px;background:#FFFFFF;color:#2F3D34;font:inherit}
+#gh-time:disabled{border-color:#DCCBB2;background:#EFE9DF;color:#5A5C52}
+[aria-invalid="true"]{border-color:#A5533A !important}
+.gh-error{margin:0;font-size:12px;color:#A5533A}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+{{> layout/header}}
+
+  <section aria-labelledby="gh-title" style="position: relative; overflow: hidden; height: 220px">
+    <div aria-hidden="true" style="position: absolute; right: 14%; top: 20px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E6D8C3 0%, #C2A68C 60%, #A88B6E 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; right: 4%; top: 120px; width: 300px; height: 40px; border-radius: 999px; background: #4A6E57"></div>
+    <div aria-hidden="true" style="position: absolute; right: 18%; top: 150px; width: 200px; height: 30px; border-radius: 999px; background: #C2A68C"></div>
+    <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 140px"><path d="M0 150 L120 100 L220 130 L340 70 L440 120 L560 90 L680 140 L800 80 L920 120 L1040 50 L1140 110 L1200 90 L1200 200 L0 200Z" fill="#2F3D34" opacity="0.1"/><path d="M0 200 L0 186 C260 160 520 200 800 176 C960 162 1080 172 1200 160 L1200 200Z" fill="#2F3D34" opacity="0.22"/></svg>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 44px 32px 0; display: flex; gap: 20px; align-items: flex-start">
+      <span aria-hidden="true" style="writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4em; padding: 12px 8px">宮合</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 id="gh-title" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 900">궁합</h1>
+        <p style="margin: 0; font-size: 16px; color: #5A5C52">두 사람의 일간과 오행이 서로 어떻게 돕고 부딪히는지 읽어 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 36px 32px 72px; display: flex; flex-direction: column; gap: 36px">
+    <section aria-label="두 사람 정보" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+      {{! 나: 결과 화면이면 계산 당시 사주, 입력 화면이면 지금 내 사주 }}
+      <div style="flex: 1 1 320px; min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 13px; color: #7A5F45; font-weight: 700; letter-spacing: 0.1em">나</span>
+        <span style="font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">{{myCard.name}}</span>
+        <div style="display: flex; gap: 8px; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 900">
+          {{#myCard.pillars}}
+          {{#empty}}<span style="width: 52px; height: 76px; border-radius: 999px; border: 1.5px dashed #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 400; color: #5A5C52">모름</span>{{/empty}}
+          {{^empty}}{{#me}}<span style="width: 52px; height: 76px; border-radius: 999px; background: #4A6E57; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">{{stem}}<br>{{branch}}</span>{{/me}}{{^me}}<span style="width: 52px; height: 76px; border-radius: 999px; border: 1px solid #DCCBB2; display: flex; flex-direction: column; align-items: center; justify-content: center">{{stem}}<br>{{branch}}</span>{{/me}}{{/empty}}
+          {{/myCard.pillars}}
+        </div>
+      </div>
+
+      <div aria-hidden="true" style="flex: 0 0 64px; display: flex; align-items: center; justify-content: center">
+        <span style="width: 60px; height: 60px; border-radius: 50%; background: #2F3D34; color: #E6D8C3; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 900">合</span>
+      </div>
+
+      <form method="post" action="/gunghap" novalidate style="flex: 1 1 320px; min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+        <input type="hidden" name="_birthTimeUnknown" value="on">
+        <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 13px; color: #7A5F45; font-weight: 700; letter-spacing: 0.1em">상대방 · 직접 입력</span><span style="font-size: 12px; color: #5A5C52">회원이 아니어도 돼요</span></span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 4px"><label for="gh-name" style="font-size: 13px">이름(닉네임)</label><input id="gh-name" name="name" type="text" value="{{form.name}}" placeholder="김철수" {{#errors.name}}aria-invalid="true"{{/errors.name}} style="min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit; box-sizing: border-box">{{#errors.name}}<p class="gh-error">{{.}}</p>{{/errors.name}}</div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><label for="gh-birth" style="font-size: 13px">생년월일</label><input id="gh-birth" name="birthDate" type="text" inputmode="numeric" value="{{form.birthDate}}" placeholder="YYYY-MM-DD" {{#errors.birthDate}}aria-invalid="true"{{/errors.birthDate}} style="min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit; box-sizing: border-box">{{#errors.birthDate}}<p class="gh-error">{{.}}</p>{{/errors.birthDate}}</div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px">성별 · 달력</span><div style="display: flex; gap: 6px"><select name="gender" aria-label="성별" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 8px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit"><option value="MALE">남</option><option value="FEMALE" {{#form.genderFemale}}selected{{/form.genderFemale}}>여</option></select><select name="calendarType" aria-label="달력" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 8px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit"><option value="SOLAR">양력</option><option value="LUNAR" {{#form.calendarLunar}}selected{{/form.calendarLunar}}>음력</option></select></div>{{#errors.gender}}<p class="gh-error">{{.}}</p>{{/errors.gender}}{{#errors.calendarType}}<p class="gh-error">{{.}}</p>{{/errors.calendarType}}</div>
+          <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 4px"><label for="gh-time" style="font-size: 13px">태어난 시</label><div style="display: flex; gap: 8px"><select id="gh-time" name="birthTime" {{#form.timeUnknownChecked}}disabled{{/form.timeUnknownChecked}} {{#errors.birthTimeSelected}}aria-invalid="true"{{/errors.birthTimeSelected}}><option value="">태어난 시 선택</option>{{#sijinOptions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/sijinOptions}}</select><label style="min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 1.5px solid #4A6E57; border-radius: 4px; font-size: 14px"><input id="gh-time-unknown" type="checkbox" name="birthTimeUnknown" value="true" {{#form.timeUnknownChecked}}checked{{/form.timeUnknownChecked}} style="width: 16px; height: 16px; accent-color: #4A6E57">모름</label></div>{{#errors.birthTimeSelected}}<p class="gh-error">{{.}}</p>{{/errors.birthTimeSelected}}</div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><label for="gh-rel" style="font-size: 13px">관계</label><select id="gh-rel" name="relation" style="min-height: 44px; padding: 0 10px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit">{{#relationOptions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/relationOptions}}</select>{{#errors.relation}}<p class="gh-error">{{.}}</p>{{/errors.relation}}</div>
+        </div>
+        <button type="submit" style="min-height: 48px; border: none; background: #2F3D34; color: #F5F5F0; font: inherit; font-weight: 700; border-radius: 4px 24px 4px 24px">궁합 보기 →</button>
+      </form>
+    </section>
+
+    {{#result}}
+{{> layout/gunghap-result}}
+    {{/result}}
+  </main>
+
+{{> layout/footer}}
+</div>
+<script>
+  (function () {
+    // '모름' 체크 시 시진 선택 막기 (막힌 select는 전송되지 않아 서버에 null로 간다)
+    var unknown = document.getElementById('gh-time-unknown');
+    var time = document.getElementById('gh-time');
+    unknown.addEventListener('change', function () { time.disabled = unknown.checked; });
+
+    // 결과 링크 복사 (본인만 열 수 있는 주소. 다른 사람이 열면 404)
+    var copy = document.getElementById('gh-copy');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        var url = location.origin + copy.getAttribute('data-path');
+        navigator.clipboard.writeText(url).then(function () {
+          copy.textContent = '링크를 복사했어요';
+        }, function () {
+          window.prompt('아래 주소를 복사해 주세요', url);
+        });
+      });
+    }
+  })();
+</script>
+</body>
+</html>

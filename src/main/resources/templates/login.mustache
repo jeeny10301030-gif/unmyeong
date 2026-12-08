@@ -1,0 +1,59 @@
+{{! 로그인 화면: 디자인 확정본에 없어서 가입 화면(signup.mustache)의 배치·색을 그대로 따른다 }}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 로그인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+[aria-invalid="true"]{border-color:#A5533A !important}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-wrap: wrap">
+  <aside aria-hidden="true" style="flex: 1 1 420px; position: relative; overflow: hidden; background: #E6D8C3; min-height: 360px">
+    <div style="position: absolute; left: 50%; top: 110px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #F1E7D6 0%, #C2A68C 65%, #A88B6E 100%)"></div>
+    <svg width="260" height="170" viewBox="0 0 300 200" style="position: absolute; right: 30px; top: 60px">
+      <path d="M300 20 C240 30 200 60 170 90 C140 120 110 130 60 135 M200 62 C215 90 230 100 260 108" fill="none" stroke="#2F3D34" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#4A6E57"><circle cx="176" cy="84" r="5"/><circle cx="184" cy="78" r="5"/><circle cx="186" cy="88" r="5"/><circle cx="178" cy="94" r="5"/><circle cx="171" cy="90" r="5"/></g>
+      <g fill="#4A6E57"><circle cx="96" cy="127" r="5"/><circle cx="104" cy="121" r="5"/><circle cx="106" cy="131" r="5"/><circle cx="98" cy="137" r="5"/><circle cx="91" cy="133" r="5"/></g>
+    </svg>
+    <div style="position: absolute; left: 8%; top: 420px; width: 300px; height: 56px; border-radius: 999px; background: #4A6E57"></div>
+    <div style="position: absolute; left: 22%; top: 466px; width: 280px; height: 44px; border-radius: 999px; background: #C2A68C"></div>
+    <div style="position: absolute; left: 4%; top: 380px; width: 150px; height: 34px; border-radius: 999px; background: #2F3D34"></div>
+    <svg viewBox="0 0 600 300" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 300px">
+      <path d="M0 200 L70 140 L130 170 L210 90 L280 150 L350 110 L430 180 L520 100 L600 140 L600 300 L0 300Z" fill="#2F3D34" opacity="0.14"/>
+      <path d="M0 240 C90 200 170 230 260 205 C360 180 440 230 600 196 L600 300 L0 300Z" fill="#2F3D34" opacity="0.26"/>
+      <path d="M0 300 L0 280 C150 250 330 296 600 262 L600 300Z" fill="#2F3D34"/>
+    </svg>
+    <div style="position: absolute; left: 40px; top: 40px; writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4em; padding: 14px 8px; background: #F5F5F0">運命研究所 入門</div>
+  </aside>
+
+  <main style="flex: 1 1 480px; min-width: 0; padding: 48px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; max-width: 760px">
+    <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2F3D34">
+      <span style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #4A6E57; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 19px; color: #4A6E57">運</span>
+      <span style="font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px; letter-spacing: 0.2em">운명연구소</span>
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 34px; font-weight: 900">다시 운명을 읽으러</h1>
+      <p style="margin: 0; font-size: 15px; color: #5A5C52">로그인하면 저장된 사주와 오늘의 타로를 이어서 볼 수 있어요.</p>
+    </div>
+
+    {{! 로그인 처리는 Spring Security가 한다 (POST /login, 칸 이름 email / password) }}
+    <form method="post" action="/login" style="display: flex; flex-direction: column; gap: 22px; max-width: 480px">
+      <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+      {{#loginError}}<p role="alert" style="margin: 0; font-size: 14px; color: #A5533A; background: #FBFAF6; border: 1px solid #A5533A; padding: 10px 12px; border-radius: 4px">이메일 또는 비밀번호가 맞지 않습니다.</p>{{/loginError}}
+      {{#loggedOut}}<p role="status" style="margin: 0; font-size: 14px; color: #4A6E57; background: #E9F0EB; padding: 10px 12px; border-radius: 4px">로그아웃되었습니다.</p>{{/loggedOut}}
+      <div style="display: flex; flex-direction: column; gap: 6px"><label for="li-email" style="font-size: 14px; font-weight: 500">이메일</label><input id="li-email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required {{#loginError}}aria-invalid="true"{{/loginError}} style="min-height: 48px; padding: 0 14px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><label for="li-pw" style="font-size: 14px; font-weight: 500">비밀번호</label><input id="li-pw" name="password" type="password" autocomplete="current-password" required {{#loginError}}aria-invalid="true"{{/loginError}} style="min-height: 48px; padding: 0 14px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box"></div>
+      <button type="submit" style="min-height: 54px; border: none; background: #2F3D34; color: #F5F5F0; font: inherit; font-weight: 700; font-size: 16px; border-radius: 4px 28px 4px 28px">로그인 →</button>
+      <p style="margin: 0; text-align: center; font-size: 14px; color: #5A5C52">아직 계정이 없나요? <a href="/signup">가입하기</a></p>
+    </form>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <!--
+    MySQL 로 실행. DB 비밀번호는 여기(이 파일)에 넣지 말 것 → Git 에 올라간다.
+    Windows 사용자 환경 변수 DB_PASSWORD / ADMIN_PASSWORD 로 정한다 (docs/mysql/README.md)
+  -->
+  <configuration default="false" name="UnmyeongApplication (MySQL)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="unmyeong.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.unmyeong.UnmyeongApplication" />
+    <option name="ACTIVE_PROFILES" value="mysql" />
+    <option name="VM_PARAMETERS" value="-Dspring.profiles.active=mysql" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

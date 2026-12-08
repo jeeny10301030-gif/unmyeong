@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 메인(내 사주)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+.wave{background-color:#2F3D34;background-image:radial-gradient(circle at 50% 100%, #2F3D34 0 4px, #C2A68C 4px 5.5px, #2F3D34 5.5px 9px, #C2A68C 9px 10.5px, #2F3D34 10.5px 14px, #C2A68C 14px 15.5px, #2F3D34 15.5px 19px, transparent 19px),radial-gradient(circle at 50% 100%, #2F3D34 0 4px, #C2A68C 4px 5.5px, #2F3D34 5.5px 9px, #C2A68C 9px 10.5px, #2F3D34 10.5px 14px, #C2A68C 14px 15.5px, #2F3D34 15.5px 19px, transparent 19px);background-size:40px 20px;background-position:0 0,20px 10px}
+/* 좁은 화면(휴대폰): 카드를 한 줄에 하나씩. 넓은 화면 배치는 그대로 (원국 카드의 "두 칸 차지" 때문에 잘리던 문제) */
+@media (max-width:800px){.mn-grid{grid-template-columns:minmax(0,1fr) !important}.mn-grid>section{grid-column:auto !important}}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+
+{{> layout/header}}
+
+  <section aria-labelledby="hero-titles" style="position: relative; overflow: hidden; height: 640px">
+    <div aria-hidden="true" style="position: absolute; right: 12%; top: 40px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E6D8C3 0%, #C2A68C 60%, #A88B6E 100%); opacity: 0.9"></div>
+    <svg aria-hidden="true" width="300" height="200" viewBox="0 0 300 200" style="position: absolute; right: 4%; top: 10px">
+      <path d="M300 20 C240 30 200 60 170 90 C140 120 110 130 60 135 M200 62 C215 90 230 100 260 108 M150 108 C150 135 160 150 175 165" fill="none" stroke="#2F3D34" stroke-width="4" stroke-linecap="round"></path>
+      <g fill="#4A6E57"><circle cx="176" cy="84" r="5"></circle><circle cx="184" cy="78" r="5"></circle><circle cx="186" cy="88" r="5"></circle><circle cx="178" cy="94" r="5"></circle><circle cx="171" cy="90" r="5"></circle></g>
+      <g fill="#4A6E57"><circle cx="96" cy="127" r="5"></circle><circle cx="104" cy="121" r="5"></circle><circle cx="106" cy="131" r="5"></circle><circle cx="98" cy="137" r="5"></circle><circle cx="91" cy="133" r="5"></circle></g>
+      <g fill="#4A6E57"><circle cx="258" cy="100" r="4"></circle><circle cx="265" cy="95" r="4"></circle><circle cx="266" cy="104" r="4"></circle><circle cx="259" cy="109" r="4"></circle><circle cx="253" cy="105" r="4"></circle></g>
+      <g fill="#F5F5F0"><circle cx="178" cy="86" r="2"></circle><circle cx="98" cy="129" r="2"></circle></g>
+    </svg>
+    <div aria-hidden="true" style="position: absolute; left: 54%; top: 300px; width: 420px; height: 64px; border-radius: 999px; background: #4A6E57"></div>
+    <div aria-hidden="true" style="position: absolute; left: 62%; top: 352px; width: 360px; height: 52px; border-radius: 999px; background: #C2A68C"></div>
+    <div aria-hidden="true" style="position: absolute; left: 50%; top: 250px; width: 200px; height: 40px; border-radius: 999px; background: #2F3D34"></div>
+    <div aria-hidden="true" style="position: absolute; left: 46%; top: 420px; width: 220px; height: 34px; border-top: 2px solid #4A6E57; border-right: 2px solid #4A6E57; border-radius: 0 999px 0 0"></div>
+    <svg aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 280px">
+      <path d="M0 230 L110 160 L190 200 L310 100 L400 170 L500 130 L620 205 L740 120 L850 170 L980 70 L1080 150 L1200 110 L1200 300 L0 300Z" fill="#2F3D34" opacity="0.12"></path>
+      <path d="M0 260 C140 205 240 240 370 212 C520 180 600 250 760 205 C900 168 1020 225 1200 190 L1200 300 L0 300Z" fill="#2F3D34" opacity="0.22"></path>
+      <path d="M0 300 L0 282 C260 236 520 300 800 262 C960 240 1080 250 1200 236 L1200 300Z" fill="#2F3D34"></path>
+    </svg>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 56px 32px 0; display: flex; gap: 28px; align-items: flex-start">
+      <div aria-hidden="true" style="writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4em; padding: 14px 8px; background: #F5F5F0">運命研究所</div>
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 520px">
+        <p style="margin: 0; font-size: 14px; color: #7A5F45; letter-spacing: 0.12em; font-weight: 500">{{dashboard.todayText}} · 오늘의 일진</p>
+        <h1 id="hero-titles" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 52px; font-weight: 900; line-height: 1.25">오늘,<br>당신의 운명을<br><span style="color: #4A6E57">읽다</span></h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5A5C52">여섯 글자 혹은 여덟 글자에 담긴 나의 기운과<br>오늘 뽑은 한 장의 카드를 함께 읽어 드립니다.</p>
+        <div style="display: flex; gap: 14px; align-items: center; background: #FBFAF6; border: 1px solid #C2A68C; border-left: none; border-radius: 0 999px 999px 0; padding: 12px 22px 12px 0; max-width: 500px">
+          <span style="flex: 0 0 auto; background: #2F3D34; color: #E6D8C3; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 13px; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; line-height: 1.3"><span>오늘</span><span>일진</span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #7A5F45; font-weight: 700">{{dashboard.todayPillarText}} × 내 일간 {{dashboard.dayMasterText}}</span><span style="font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700; line-height: 1.5">{{dashboard.iljinMessage}}</span></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+          <a href="/tarot" style="min-height: 52px; padding: 0 30px; display: flex; align-items: center; gap: 10px; background: #2F3D34; color: #F5F5F0; text-decoration: none; font-weight: 700; border-radius: 4px 28px 4px 28px">오늘의 타로 뽑기 <span aria-hidden="true">→</span></a>
+          <a href="/gunghap" style="min-height: 52px; padding: 0 26px; display: flex; align-items: center; color: #2F3D34; text-decoration: none; font-weight: 700; border-bottom: 2px solid #4A6E57">궁합 보러 가기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="바로가기" style="background: #2F3D34; color: #F5F5F0">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+      {{! 신년운세(AI 풀이): 다른 바로가기와 같은 모양으로 추가 }}
+      <a href="/fortune" style="min-height: 92px; display: flex; align-items: center; gap: 16px; color: #F5F5F0; text-decoration: none">
+        <span style="flex: 0 0 64px; height: 64px; border-radius: 50%; border: 1.5px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; color: #C2A68C">年</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700">신년운세</span><span style="font-size: 13px; color: #D2CEC2">AI가 풀어 주는 한 해</span></span>
+      </a>
+      <a href="/gunghap" style="min-height: 92px; display: flex; align-items: center; gap: 16px; color: #F5F5F0; text-decoration: none">
+        <span style="flex: 0 0 64px; height: 64px; border-radius: 50%; border: 1.5px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; color: #C2A68C">宮</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700">궁합</span><span style="font-size: 13px; color: #D2CEC2">둘의 기운 맞춰 보기</span></span>
+      </a>
+      <a href="/tarot" style="min-height: 92px; display: flex; align-items: center; gap: 16px; color: #F5F5F0; text-decoration: none">
+        <span style="flex: 0 0 64px; height: 64px; border-radius: 50%; border: 1.5px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; color: #C2A68C">占</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700">오늘의 타로</span><span style="font-size: 13px; color: #D2CEC2">하루 한 장</span></span>
+      </a>
+      <a href="/records" style="min-height: 92px; display: flex; align-items: center; gap: 16px; color: #F5F5F0; text-decoration: none">
+        <span style="flex: 0 0 64px; height: 64px; border-radius: 50%; border: 1.5px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; color: #C2A68C">錄</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700">기록</span><span style="font-size: 13px; color: #D2CEC2">지난 점괘 모아보기</span></span>
+      </a>
+      <a href="/group" style="min-height: 92px; display: flex; align-items: center; gap: 16px; color: #F5F5F0; text-decoration: none">
+        <span style="flex: 0 0 64px; height: 64px; border-radius: 50%; border: 1.5px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; color: #C2A68C">緣</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700">그룹</span><span style="font-size: 13px; color: #D2CEC2">우리 모임 궁합</span></span>
+      </a>
+    </div>
+  </section>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; display: flex; flex-direction: column; gap: 32px">
+    <div class="mn-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+
+      <section aria-labelledby="pillars-rs" style="grid-column: span 2; min-width: 0; position: relative; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+          <span aria-hidden="true" style="width: 44px; height: 44px; background: #4A6E57; color: #F5F5F0; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 20px; border-radius: 4px">柱</span>
+          <h2 id="pillars-rs" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 900">내 사주 원국</h2>
+          <span style="font-size: 13px; color: #5A5C52; border: 1px solid #DCCBB2; padding: 6px 12px; border-radius: 99px">{{dashboard.letterBadge}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: center">
+          {{#dashboard.pillarColumns}}
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+            {{#me}}<span style="font-size: 14px; color: #4A6E57; font-weight: 700">{{label}}</span>{{/me}}{{^me}}<span style="font-size: 14px; color: #5A5C52">{{label}}</span>{{/me}}
+            {{#empty}}
+            <div style="width: 100%; height: 260px; border-radius: 999px; border: 1.5px dashed #C2A68C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #5A5C52">
+              <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#C2A68C" stroke-width="2" aria-hidden="true"><path d="M30 10a14 14 0 1 0 8 26 16 16 0 0 1-8-26z"></path></svg>
+              <span style="font-size: 14px">시간 모름</span>
+            </div>
+            {{/empty}}
+            {{^empty}}{{#me}}
+            <div style="width: 100%; height: 260px; border-radius: 999px; background: #4A6E57; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+              <div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: 'Noto Serif KR', serif; font-size: 46px; font-weight: 900; line-height: 1.1">{{stemHanja}}</span><span style="font-size: 13px">{{stemDesc}}</span><span style="font-size: 12px; font-weight: 700; color: #E6D8C3">{{stemSipSeong}}</span></div>
+              <span aria-hidden="true" style="width: 24px; border-top: 1px solid #CFE0D4"></span>
+              <div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: 'Noto Serif KR', serif; font-size: 46px; font-weight: 900; line-height: 1.1">{{branchHanja}}</span><span style="font-size: 13px">{{branchDesc}}</span><span style="font-size: 12px; font-weight: 700; color: #E6D8C3">{{branchSipSeong}}</span></div>
+            </div>
+            {{/me}}{{^me}}
+            <div style="width: 100%; height: 260px; border-radius: 999px; background: #FBFAF6; border: 1px solid #DCCBB2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+              <div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: 'Noto Serif KR', serif; font-size: 46px; font-weight: 900; line-height: 1.1">{{stemHanja}}</span><span style="font-size: 13px; color: {{stemColor}}">{{stemDesc}}</span><span style="font-size: 12px; font-weight: 700; color: #7A5F45">{{stemSipSeong}}</span></div>
+              <span aria-hidden="true" style="width: 24px; border-top: 1px solid #DCCBB2"></span>
+              <div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: 'Noto Serif KR', serif; font-size: 46px; font-weight: 900; line-height: 1.1">{{branchHanja}}</span><span style="font-size: 13px; color: {{branchColor}}">{{branchDesc}}</span><span style="font-size: 12px; font-weight: 700; color: #7A5F45">{{branchSipSeong}}</span></div>
+            </div>
+            {{/me}}{{/empty}}
+          </div>
+          {{/dashboard.pillarColumns}}
+        </div>
+        {{! 일간 성격 유형 (/types): 원국 4기둥 바로 아래 큰 버튼 }}
+        <a href="/types" aria-label="나의 일간 성격 유형 {{dashboard.typeHanja}} {{dashboard.typeName}} 자세히 보기" style="min-height: 92px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; padding: 18px 22px; background: #2F3D34; color: #F5F5F0; text-decoration: none; border-radius: 6px; box-sizing: border-box">
+          <span style="flex: 0 0 64px; height: 64px; border-radius: 50%; border: 2px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 30px; font-weight: 900; color: #E6D8C3">{{dashboard.typeHanja}}</span>
+          <span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 13px; font-weight: 700; color: #C2A68C; letter-spacing: 0.05em">나의 일간 성격 유형</span>
+            <span style="font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 900">{{dashboard.typeHanja}} {{dashboard.typeName}}</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #D2CEC2">{{dashboard.typeSummary}}</span>
+          </span>
+          <span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; background: #C2A68C; color: #2F3D34; font-weight: 700; font-size: 14px; border-radius: 4px 22px 4px 22px">내 유형 자세히 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5A5C52">글자 아래 <strong style="color: #7A5F45">비견·식신·정재…</strong>는 십성이에요. 나(일간)를 기준으로 그 글자가 어떤 관계인지 보여 줘요. 지지는 지장간의 본기로 봐요.</p>
+      </section>
+
+      <section aria-labelledby="tarot-rs" class="wave" style="min-width: 0; position: relative; overflow: hidden; border-radius: 6px; color: #F5F5F0; padding: 0">
+        <div style="position: relative; background: #2F3D34; padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 18px; margin-bottom: 72px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><h2 id="tarot-rs" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">오늘의 타로</h2>{{#dashboard.todayTarot}}<span style="font-size: 13px; color: #C2A68C">{{orientation}}</span>{{/dashboard.todayTarot}}</div>
+          <div style="position: relative; display: flex; justify-content: center; padding: 10px 0">
+            <div aria-hidden="true" style="position: absolute; left: -40px; top: 92px; width: 240px; height: 44px; border-radius: 999px; background: #4A6E57"></div>
+            <div aria-hidden="true" style="position: absolute; right: -30px; top: 140px; width: 180px; height: 34px; border-radius: 999px; background: #C2A68C"></div>
+            {{#dashboard.todayTarot}}
+            {{! 오늘 뽑은 카드. 역방향은 180도 뒤집는다 (규칙 1) }}
+            <div role="img" aria-label="{{cardLabel}}" style="position: relative; width: 132px; height: 212px; border-radius: 8px; border: 1.5px solid #C2A68C; background: #3E5C49; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0; box-sizing: border-box; overflow: hidden;{{#reversed}} transform: rotate(180deg);{{/reversed}}">
+              {{#imageUrl}}<img src="{{imageUrl}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">{{/imageUrl}}
+              {{^imageUrl}}
+              <span style="font-family: 'Noto Serif KR', serif; font-size: 13px; color: #C2A68C">{{roman}}</span>
+              <svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#C2A68C" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><path d="M24 7v34M7 24h34M12 12l24 24M36 12L12 36"/></svg>
+              <span style="font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 700">{{name}}</span>
+              {{/imageUrl}}
+            </div>
+            {{/dashboard.todayTarot}}
+            {{^dashboard.todayTarot}}
+            {{! 아직 안 뽑았을 때 }}
+            <div style="position: relative; width: 132px; height: 212px; border-radius: 8px; border: 1.5px solid #C2A68C; background: #3E5C49; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0; box-sizing: border-box">
+              <span style="font-family: 'Noto Serif KR', serif; font-size: 13px; color: #C2A68C">오늘</span>
+              <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 900; color: #C2A68C">運</span>
+              <span style="font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 700">한 장</span>
+            </div>
+            {{/dashboard.todayTarot}}
+          </div>
+          {{#dashboard.todayTarot}}
+          <p style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 16px; line-height: 1.6; text-align: center">{{headline}}</p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px">{{#keywords}}<span style="font-size: 12px; padding: 4px 10px; border: 1px solid #C2A68C; border-radius: 99px; color: #E6D8C3">{{.}}</span>{{/keywords}}</div>
+          {{#advice}}<p style="margin: 0; font-size: 13px; line-height: 1.6; text-align: center; color: #D2CEC2"><strong style="color: #C2A68C">오늘의 조언</strong> {{advice}}</p>{{/advice}}
+          <a href="/tarot" style="align-self: center; color: #C2A68C; font-size: 14px; min-height: 44px; display: flex; align-items: center">연애·학업·금전 해석 보기 →</a>
+          {{/dashboard.todayTarot}}
+          {{^dashboard.todayTarot}}
+          <p style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 16px; line-height: 1.6; text-align: center">아직 오늘의 카드를 뽑지 않았어요.<br>하루 한 장, 오늘의 기운을 확인해 보세요.</p>
+          <a href="/tarot" style="align-self: center; color: #C2A68C; font-size: 14px; min-height: 44px; display: flex; align-items: center">카드 뽑으러 가기 →</a>
+          {{/dashboard.todayTarot}}
+        </div>
+      </section>
+
+      {{#dashboard.todayFortune}}
+      {{! 오늘의 운세: 오늘 일진 천간의 십성 → 영역별 문장(data.sql)과 별점(TodayFortuneRules) }}
+      <section aria-labelledby="today-rs" style="grid-column: 1 / -1; min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px">
+          <h2 id="today-rs" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">오늘의 운세</h2>
+          <p style="margin: 0; font-size: 13px; color: #5A5C52">{{basisText}} · <span style="color: #7A5F45">{{sipSeongMeaning}}</span></p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px">
+          {{#areas}}
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #DCCBB2; border-radius: 6px; background: #F5F5F0">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700">{{label}}</span><span role="img" aria-label="별 5개 중 {{stars}}개" style="color: #7A5F45; letter-spacing: 1px; white-space: nowrap">{{starText}}</span></div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #40463F">{{message}}</p>
+            {{#partnerStar}}<span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #A5533A; border: 1px solid #A5533A; padding: 2px 8px; border-radius: 99px">인연의 별이 뜬 날</span>{{/partnerStar}}
+          </div>
+          {{/areas}}
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #40463F; border-top: 1px solid #DCCBB2; padding-top: 14px">{{branchTip}}</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; color: #7A5F45">오늘의 행운</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; border: 1px solid #C2A68C; padding: 6px 12px; border-radius: 99px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: {{luckyColorHex}}; border: 1px solid #C2A68C"></span>색 {{luckyColorName}}</span>
+          <span style="font-size: 14px; border: 1px solid #C2A68C; padding: 6px 12px; border-radius: 99px">숫자 {{luckyNumber}}</span>
+          <span style="font-size: 14px; border: 1px solid #C2A68C; padding: 6px 12px; border-radius: 99px">방향 {{luckyDirection}}</span>
+          <span style="font-size: 12px; color: #5A5C52">{{luckyReason}}</span>
+        </div>
+      </section>
+      {{/dashboard.todayFortune}}
+
+      <section aria-labelledby="ohaeng-rs" style="min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+        <h2 id="ohaeng-rs" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">오행 분포</h2>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; text-align: center">
+          {{#dashboard.ohaeng}}
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">{{#hollow}}<div style="width: 58px; height: 66px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #C2A68C; display: flex; align-items: center; justify-content: center"><div style="width: 54px; height: 62px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #FBFAF6; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 900; color: #5A5C52">{{hanja}}</div></div>{{/hollow}}{{^hollow}}<div style="width: 58px; height: 66px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: {{color}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 900">{{hanja}}</div>{{/hollow}}<span style="font-size: 14px">{{korean}} <strong>{{count}}</strong></span></div>
+          {{/dashboard.ohaeng}}
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #40463F; border-top: 1px solid #DCCBB2; padding-top: 14px">{{dashboard.ohaengMessage}}</p>
+      </section>
+
+      <section aria-labelledby="gunghap-rs" style="min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden">
+        <svg aria-hidden="true" width="150" height="70" viewBox="0 0 150 70" style="position: absolute; right: -10px; top: 14px" fill="none" stroke="#4A6E57" stroke-width="2" stroke-linecap="round" opacity="0.5"><path d="M10 58 H130 M30 46 H140 M58 58 a12 12 0 1 1 10-20 a14 14 0 0 1 26-4 a12 12 0 0 1 18 12"></path><path d="M80 34 a5 5 0 1 1 6 -6"></path></svg>
+        <h2 id="gunghap-rs" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">최근 궁합</h2>
+        {{#dashboard.recentGunghap}}
+        <a href="/gunghap/{{id}}" style="display: flex; align-items: center; gap: 18px; color: inherit; text-decoration: none">
+          <div style="width: 92px; height: 92px; border-radius: 50%; background: #4A6E57; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif"><span style="font-size: 12px">合</span><span style="font-size: 18px; font-weight: 900">{{totalScore}}점</span></div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 17px">나 × {{partnerName}}</span><span style="font-size: 14px; color: #5A5C52">{{dayMasterText}}</span></div>
+        </a>
+        {{/dashboard.recentGunghap}}
+        {{^dashboard.recentGunghap}}
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5A5C52">아직 본 궁합이 없어요.<br>궁금한 사람과 둘의 기운을 맞춰 보세요.</p>
+        {{/dashboard.recentGunghap}}
+        <a href="/gunghap" style="font-size: 14px; min-height: 44px; display: flex; align-items: center">새 궁합 보기 →</a>
+      </section>
+
+      <section aria-labelledby="record-rs" style="min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="record-rs" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">최근 기록</h2><a href="/records" style="font-size: 14px">전체 보기</a></div>
+        {{! 최근 기록 3개 (타로 + 기록에 저장한 궁합) }}
+        <ul style="margin: 0; padding: 0; list-style: none">
+          {{#dashboard.recentRecords}}
+          <li style="border-bottom: 1px solid #DCCBB2"><a href="{{url}}" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; font-size: 15px; color: inherit; text-decoration: none"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{dotColor}}"></span><span style="flex: 1">{{label}}</span><span style="color: #5A5C52">{{dateText}}</span></a></li>
+          {{/dashboard.recentRecords}}
+          {{^dashboard.recentRecords}}
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #DCCBB2; font-size: 15px; color: #5A5C52">아직 기록이 없어요.</li>
+          {{/dashboard.recentRecords}}
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <section aria-labelledby="invite-rs" style="position: relative; background: #2F3D34; color: #F5F5F0">
+    <svg aria-hidden="true" viewBox="0 0 1200 40" preserveAspectRatio="none" style="position: absolute; left: 0; top: -38px; width: 100%; height: 40px"><path d="M0 40 L0 26 C200 4 420 30 640 14 C860 0 1020 22 1200 8 L1200 40Z" fill="#2F3D34"></path></svg>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 id="invite-rs" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700">함께 보는 운명, 그룹 궁합</h2>
+        <p style="margin: 0; font-size: 15px; color: #D2CEC2">초대 코드를 받았다면 입력하고 그룹에 참여하세요.</p>
+      </div>
+      <form method="post" action="/group/join" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
+        <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+        <input type="hidden" name="back" value="/">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="code-rs" style="font-size: 13px; color: #D2CEC2">초대 코드</label>
+          <input id="code-rs" name="code" type="text" autocomplete="off" placeholder="예) K7QM-3XPA" {{#joinError}}aria-invalid="true" aria-describedby="code-rs-err"{{/joinError}} style="width: 260px; min-height: 48px; padding: 0 14px; border: 1px solid #C2A68C; background: transparent; color: #F5F5F0; font: inherit; border-radius: 4px; box-sizing: border-box">
+          {{#joinError}}<span id="code-rs-err" role="alert" style="font-size: 13px; color: #E6D8C3">{{joinError}}</span>{{/joinError}}
+        </div>
+        <button type="submit" style="min-height: 48px; padding: 0 22px; border: none; border-radius: 4px; background: #C2A68C; color: #2F3D34; font: inherit; font-weight: 700">참여하기</button>
+      </form>
+    </div>
+    <footer style="border-top: 1px solid #4A5A4F">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: #D2CEC2">
+        <span style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #4A6E57; color: #A9CDB5; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900">運</span>운명연구소 · 사주 기반 궁합 + 오늘의 타로</span>
+        <span style="display: flex; gap: 4px"><button type="button" style="min-height: 44px; padding: 0 8px; border: none; background: transparent; color: inherit; font: inherit; font-size: 13px; text-decoration: underline">이용약관</button><button type="button" style="min-height: 44px; padding: 0 8px; border: none; background: transparent; color: inherit; font: inherit; font-size: 13px; text-decoration: underline">개인정보처리방침</button></span>
+      </div>
+    </footer>
+  </section>
+</div>
+</body>
+</html>

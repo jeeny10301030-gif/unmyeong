@@ -1,0 +1,30 @@
+{{! 그룹 궁합표 칸을 눌렀을 때: 두 멤버의 풀이. 결과 모양은 1:1 궁합과 같은 layout/gunghap-result }}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 그룹 궁합 풀이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+{{> layout/header}}
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 72px; display: flex; flex-direction: column; gap: 24px">
+    <a href="/group/{{groupId}}" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 14px">← 궁합표로 돌아가기</a>
+    {{#result}}
+{{> layout/gunghap-result}}
+    {{/result}}
+    <p style="margin: 0; font-size: 13px; color: #5A5C52">그룹 궁합은 두 사람이 가입할 때 저장한 사주로 계산해요. 점수는 두 사람에 대해 한 번만 저장돼, 다른 그룹에서도 같은 점수가 보여요.</p>
+  </main>
+
+{{> layout/footer}}
+</div>
+</body>
+</html>

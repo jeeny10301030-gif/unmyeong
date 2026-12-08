@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 오늘의 타로</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+.wave{background-color:#2F3D34;background-image:radial-gradient(circle at 50% 100%, #2F3D34 0 4px, #C2A68C 4px 5.5px, #2F3D34 5.5px 9px, #C2A68C 9px 10.5px, #2F3D34 10.5px 14px, #C2A68C 14px 15.5px, #2F3D34 15.5px 19px, transparent 19px),radial-gradient(circle at 50% 100%, #2F3D34 0 4px, #C2A68C 4px 5.5px, #2F3D34 5.5px 9px, #C2A68C 9px 10.5px, #2F3D34 10.5px 14px, #C2A68C 14px 15.5px, #2F3D34 15.5px 19px, transparent 19px);background-size:40px 20px;background-position:0 0,20px 10px}
+/* 진행 단계: 지금 단계만 초록 */
+.t-step{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:3px solid #DCCBB2;color:#5A5C52}
+.t-step.on{border-top-color:#4A6E57;color:#2F3D34;font-weight:700}
+/* ①② 뒷면 카드 22장 부채꼴 (디자인의 카드 뒷면 모양 그대로) */
+.fan{display:flex;justify-content:center;align-items:flex-end;height:170px;padding-top:30px}
+.fan button{flex:0 0 auto;width:52px;height:86px;margin:0 -15px;padding:0;border-radius:6px;border:1.5px solid #C2A68C;background:#3E5C49;cursor:pointer;transform:translateY(var(--y)) rotate(var(--r));transition:transform .15s,opacity .15s}
+.fan button:hover,.fan button:focus-visible{transform:translateY(calc(var(--y) - 10px)) rotate(var(--r));outline:none}
+.fan button:focus-visible{box-shadow:0 0 0 3px #E6D8C3}
+.fan.picked button{opacity:.6}
+.fan button[aria-pressed="true"]{position:relative;z-index:2;opacity:1;border:2px solid #E6D8C3;background:#4A6E57;transform:translateY(-28px) rotate(0deg);box-shadow:0 0 0 6px rgba(194,166,140,0.35)}
+@media (max-width:480px){.fan button{width:40px;height:66px;margin:0 -13px}}
+/* 정하기 버튼: 고르기 전에는 점선(비활성), 고른 뒤에는 탄색 */
+#t-confirm{margin-top:14px;min-height:48px;padding:0 28px;font:inherit;font-weight:700;border-radius:4px 24px 4px 24px;border:none;background:#C2A68C;color:#2F3D34;cursor:pointer}
+.t-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+.t-topics:not(:has(div)){display:none}
+#t-confirm:disabled{border:1px dashed #7A8A7F;background:transparent;color:#D2CEC2;cursor:default}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+{{> layout/header}}
+
+  {{! 진행 단계: ① 뽑기 전 ② 카드 선택 ③ 결과(방금 뽑음) ④ 이미 뽑은 날 }}
+  <nav aria-label="타로 진행 단계" style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 24px">
+    <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 14px">
+      <li id="t-step1" class="t-step {{#pickMode}}on{{/pickMode}}"><span style="font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px">①</span>뽑기 전</li>
+      <li id="t-step2" class="t-step"><span style="font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px">②</span>카드 선택</li>
+      <li class="t-step {{#result}}{{^revisit}}on{{/revisit}}{{/result}}"><span style="font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px">③</span>결과 · 자동 저장</li>
+      <li class="t-step {{#result}}{{#revisit}}on{{/revisit}}{{/result}}"><span style="font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px">④</span>이미 뽑은 날 재방문</li>
+    </ol>
+  </nav>
+
+  {{^result}}
+  {{! ①② 아직 오늘 카드를 안 뽑았을 때: 한 장을 고르고 "이 카드로 정하기" }}
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+    <section aria-labelledby="t-pick-title" class="wave" style="border-radius: 6px; overflow: hidden; color: #F5F5F0">
+      <form method="post" action="/tarot" style="background: #2F3D34; padding: 28px; margin: 0 0 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+        <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+        <input type="hidden" name="position" id="t-position" value="">
+        <p id="t-step-label" style="margin: 0; align-self: flex-start; font-size: 12px; font-weight: 700; color: #C2A68C; letter-spacing: 0.08em">① 뽑기 전</p>
+        <h2 id="t-pick-title" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 900">오늘의 타로</h2>
+        <p id="t-pick-desc" style="margin: 0; font-size: 14px; color: #D2CEC2">메이저 아르카나 22장 중 끌리는 한 장을 고르세요. 하루 한 번.</p>
+        <div class="fan" role="group" aria-label="뒤집힌 카드 22장">
+          {{#fan}}<button type="button" data-index="{{index}}" aria-pressed="false" aria-label="{{no}}번째 카드" style="--r: {{rotate}}deg; --y: {{lift}}px; --d: {{index}}"></button>{{/fan}}
+        </div>
+        <button type="submit" id="t-confirm" disabled>카드를 먼저 골라 주세요</button>
+      </form>
+    </section>
+  </div>
+  {{/result}}
+
+  {{#result}}
+  <main style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 24px">
+    {{#revisit}}
+    {{! ④ 이미 뽑은 날 다시 들어왔을 때 }}
+    <div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: #2F3D34; color: #F5F5F0; padding: 16px 20px; border-radius: 6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2A68C" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <h2 style="margin: 0; flex: 1 1 280px; font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700">{{#today}}오늘의 카드는 이미 뽑았어요 · {{/today}}{{drawnAtText}}</h2>
+      {{#today}}<span style="font-size: 13px; color: #D2CEC2">내일 0시에 새로 뽑을 수 있어요</span>{{/today}}
+    </div>
+    {{/revisit}}
+
+    {{! ③ 결과 (방금 뽑았을 때와 다시 들어왔을 때 같은 모양) }}
+    <section aria-labelledby="t-result-title" style="background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+        <div style="flex: 0 1 260px; display: flex; flex-direction: column; align-items: center; gap: 14px; position: relative">
+          <div aria-hidden="true" style="position: absolute; left: -24px; top: 170px; width: 260px; height: 40px; border-radius: 999px; background: #4A6E57"></div>
+          {{! 규칙 1: 역방향은 카드 그림을 180도 뒤집는다
+              모션: 방금 뽑았을 때(play)만 뒷면 → 앞면으로 뒤집힌다. 역방향(rev)이면 뒤집힌 뒤 180도 돌아간다 (static/css/motion.css) }}
+          <div class="mo-flip{{^revisit}} play{{/revisit}}{{#reversed}} rev{{/reversed}}"><div class="mo-flip-inner">
+          <div class="mo-flip-back" aria-hidden="true"><svg width="96" height="96" viewBox="0 0 48 48" fill="none" stroke="#C2A68C" stroke-width="1.2"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/><path d="M24 6v36M6 24h36M11.3 11.3l25.4 25.4M36.7 11.3L11.3 36.7"/></svg></div>
+          <div role="img" aria-label="{{cardLabel}}" class="mo-flip-front" style="position: relative; width: 190px; height: 310px; border-radius: 10px; border: 2px solid #C2A68C; background: #2F3D34; color: #F5F5F0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; box-sizing: border-box; overflow: hidden;{{#reversed}} transform: rotate(180deg);{{/reversed}}">
+            {{#imageUrl}}<img src="{{imageUrl}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">{{/imageUrl}}
+            {{^imageUrl}}
+            <span style="font-family: 'Noto Serif KR', serif; font-size: 14px; color: #C2A68C">{{roman}}</span>
+            <svg width="96" height="96" viewBox="0 0 48 48" fill="none" stroke="#C2A68C" stroke-width="1.2" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/><path d="M24 6v36M6 24h36M11.3 11.3l25.4 25.4M36.7 11.3L11.3 36.7"/></svg>
+            <span style="font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700">{{name}}</span>
+            {{/imageUrl}}
+          </div>
+          </div></div>
+          {{#reversed}}<span style="position: relative; font-size: 14px; color: #FFFFFF; background: #A5533A; padding: 6px 14px; border-radius: 99px">역방향</span>{{/reversed}}
+          {{^reversed}}<span style="position: relative; font-size: 14px; color: #FFFFFF; background: #4A6E57; padding: 6px 14px; border-radius: 99px">정방향</span>{{/reversed}}
+        </div>
+        <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          {{^revisit}}<p role="status" style="margin: 0; align-self: flex-start; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #2F3D34; background: #E9F0EB; padding: 8px 12px; border-radius: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A6E57" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>오늘의 카드가 기록에 자동 저장됐어요</p>{{/revisit}}
+          <p style="margin: 0; font-size: 14px; color: #7A5F45; font-weight: 700">{{roman}} {{name}} · {{orientation}}</p>
+          <h3 id="t-result-title" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 30px; font-weight: 900; line-height: 1.35">{{headline}}</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">{{#keywords}}<span style="font-size: 14px; padding: 6px 14px; border: 1px solid #C2A68C; border-radius: 99px">{{.}}</span>{{/keywords}}</div>
+          {{#detail}}<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #40463F; border-top: 1px solid #2F3D34; padding-top: 14px">{{detail}}</p>{{/detail}}
+          {{! 결과 보충 (data.sql TAROT_*): 문장이 없는 카드(22번 이후 추가 카드)는 각 구역이 저절로 숨는다 }}
+          {{#story}}<div style="display: flex; flex-direction: column; gap: 4px; background: #F5F5F0; border-left: 3px solid #C2A68C; padding: 12px 16px; border-radius: 0 4px 4px 0"><span style="font-size: 13px; font-weight: 700; color: #7A5F45">카드 이야기</span><p style="margin: 0; font-size: 14px; line-height: 1.7; color: #40463F">{{story}}</p></div>{{/story}}
+          <div class="t-topics">
+            {{#topics}}<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #DCCBB2; border-radius: 6px; background: #FBFAF6"><span style="font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700">{{label}}</span><p style="margin: 0; font-size: 14px; line-height: 1.65; color: #40463F">{{text}}</p></div>{{/topics}}
+          </div>
+          {{#advice}}<div style="display: flex; gap: 12px; align-items: flex-start; background: #2F3D34; color: #F5F5F0; padding: 14px 16px; border-radius: 4px 20px 4px 20px"><span aria-hidden="true" style="flex: 0 0 auto; font-family: 'Noto Serif KR', serif; font-weight: 900; color: #C2A68C">今</span><p style="margin: 0; font-size: 14px; line-height: 1.6"><strong style="color: #E6D8C3">오늘의 조언</strong> {{advice}}</p></div>{{/advice}}
+          <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 13px; color: #5A5C52"><span style="font-weight: 700; color: #4A6E57">{{historyText}}</span>{{#previousText}}<span>{{previousText}}</span>{{/previousText}}</p>
+          {{#today}}<div style="display: flex; gap: 12px; align-items: flex-start; background: #E6D8C3; padding: 14px 16px; border-radius: 6px"><span aria-hidden="true" style="flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1.5px solid #4A6E57; color: #4A6E57; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 14px">中</span><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #40463F">적중 체크는 <strong>내일 0시부터</strong> 기록 화면에서 할 수 있어요. 오늘은 체크 버튼이 보이지 않아요.</p></div>{{/today}}
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a href="/records" style="min-height: 48px; padding: 0 22px; display: flex; align-items: center; background: #2F3D34; color: #F5F5F0; text-decoration: none; font-weight: 700; border-radius: 4px 24px 4px 24px">기록에서 보기</a>
+            <button type="button" id="t-copy" data-path="/tarot/{{drawId}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #2F3D34; background: transparent; color: #2F3D34; font: inherit; border-radius: 4px">결과 링크 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  {{/result}}
+  <div style="height: 64px"></div>
+{{> layout/footer}}
+</div>
+<script>
+  (function () {
+    // ①→② 카드 고르기: 누른 카드만 올라오고, "이 카드로 정하기" 버튼이 켜진다
+    var fan = document.querySelector('.fan');
+    if (fan) {
+      var confirm = document.getElementById('t-confirm');
+      var position = document.getElementById('t-position');
+      fan.addEventListener('click', function (e) {
+        var card = e.target.closest('button');
+        if (!card) return;
+        fan.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        card.setAttribute('aria-pressed', 'true');
+        fan.classList.add('picked');
+        position.value = card.getAttribute('data-index');
+        confirm.disabled = false;
+        confirm.textContent = '이 카드로 정하기';
+        document.getElementById('t-step-label').textContent = '② 카드 선택';
+        document.getElementById('t-pick-title').textContent = '이 카드로 할까요?';
+        document.getElementById('t-pick-desc').textContent = '다른 카드를 누르면 선택이 바뀌어요. 정하면 되돌릴 수 없어요.';
+        document.getElementById('t-step1').classList.remove('on');
+        document.getElementById('t-step2').classList.add('on');
+      });
+      // 두 번 눌러 두 번 전송되지 않게
+      confirm.form.addEventListener('submit', function () { confirm.disabled = true; confirm.textContent = '카드를 펼치는 중…'; });
+    }
+
+    // 결과 링크 복사 (본인만 열 수 있는 주소)
+    var copy = document.getElementById('t-copy');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        var url = location.origin + copy.getAttribute('data-path');
+        navigator.clipboard.writeText(url).then(function () {
+          copy.textContent = '링크를 복사했어요';
+        }, function () {
+          window.prompt('아래 주소를 복사해 주세요', url);
+        });
+      });
+    }
+  })();
+</script>
+</body>
+</html>

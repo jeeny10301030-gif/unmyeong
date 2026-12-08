@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · {{fortune.year}}년 신년운세</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+/* 항목 카드 (메인 화면 카드와 같은 모양) */
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px}
+.ft-card{min-width:0;background:#FBFAF6;border:1px solid #DCCBB2;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.ft-card.wide{grid-column:1 / -1;border-color:#C2A68C}
+.ft-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ft-symbol{width:40px;height:40px;border-radius:50%;border:1.5px solid #C2A68C;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-weight:700;font-size:18px;color:#7A5F45;flex:0 0 auto}
+.ft-card.wide .ft-symbol{background:#4A6E57;border-color:#4A6E57;color:#F5F5F0}
+.ft-head h2{margin:0;font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;flex:1 1 auto}
+.ft-badge{font-size:12px;color:#5A5C52;border:1px solid #DCCBB2;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.ft-body p{margin:0 0 14px;font-size:15px;line-height:1.85;color:#40463F;word-break:keep-all}
+.ft-body p:last-child{margin-bottom:0}
+.ft-body strong{color:#2F3D34;background:linear-gradient(transparent 62%,#E6D8C3 62%)}
+.ft-hanmadi{margin:4px 0 0;padding:16px 18px;background:#2F3D34;color:#F5F5F0;border-radius:4px 20px 4px 20px;font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;line-height:1.6;display:flex;flex-direction:column;gap:4px}
+.ft-hanmadi span{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;color:#C2A68C;letter-spacing:0.12em}
+.ft-wait{min-height:120px;display:flex;align-items:center;justify-content:center;gap:12px;color:#5A5C52;font-size:14px;border:1px dashed #DCCBB2;border-radius:4px;padding:16px;text-align:center}
+.ft-spin{width:18px;height:18px;border:2px solid #DCCBB2;border-top-color:#4A6E57;border-radius:50%;animation:ft-spin 0.9s linear infinite;flex:0 0 auto}
+@keyframes ft-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ft-spin{animation:none}}
+.ft-fail{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:#A5533A;font-size:14px}
+.ft-fail p{margin:0}
+.ft-retry{min-height:44px;padding:0 20px;border:1px solid #4A6E57;border-radius:4px;background:transparent;color:#4A6E57;font:inherit;font-weight:700;cursor:pointer}
+.ft-retry:hover{background:#4A6E57;color:#FFFFFF}
+.ft-chip{font-size:13px;color:#2F3D34;background:#FBFAF6;border:1px solid #C2A68C;padding:6px 12px;border-radius:99px}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+{{> layout/header}}
+
+  <section aria-labelledby="ft-title" style="position: relative; overflow: hidden; min-height: 240px">
+    <div aria-hidden="true" style="position: absolute; right: 10%; top: 16px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E6D8C3 0%, #C2A68C 60%, #A88B6E 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; right: 20%; top: 130px; width: 260px; height: 36px; border-radius: 999px; background: #4A6E57"></div>
+    <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 130px"><path d="M0 150 L120 100 L220 130 L340 70 L440 120 L560 90 L680 140 L800 80 L920 120 L1040 50 L1140 110 L1200 90 L1200 200 L0 200Z" fill="#2F3D34" opacity="0.1"/><path d="M0 200 L0 186 C260 160 520 200 800 176 C960 162 1080 172 1200 160 L1200 200Z" fill="#2F3D34" opacity="0.22"/></svg>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 48px; display: flex; gap: 20px; align-items: flex-start">
+      <span aria-hidden="true" style="writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4em; padding: 12px 8px; background: #F5F5F0">新年運勢</span>
+      <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+        <p style="margin: 0; font-size: 14px; color: #7A5F45; letter-spacing: 0.12em; font-weight: 500">{{fortune.yearPillarText}} · {{fortune.yearOhaeng}} 기운의 해</p>
+        <h1 id="ft-title" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 900; line-height: 1.3">{{fortune.name}}님의 {{fortune.year}}년</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+          {{#fortune.chips}}<span class="ft-chip">{{.}}</span>{{/fortune.chips}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-direction: column; gap: 24px">
+    <div class="ft-grid" id="ft-grid">
+      {{#fortune.sections}}
+{{> layout/fortune-section}}
+      {{/fortune.sections}}
+    </div>
+    <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #5A5C52; border-top: 1px solid #DCCBB2; padding-top: 16px">
+      이 풀이는 운명연구소 서버가 계산한 사주(원국·오행·{{fortune.year}}년 세운)를 바탕으로 AI(Claude)가 쓴 글이에요.
+      재미와 자기 성찰용으로 봐 주세요. 한 번 만든 풀이는 저장되어, 다시 들어와도 같은 글이 보여요.
+    </p>
+  </main>
+
+{{> layout/footer}}
+</div>
+
+<script>
+// 아직 없는 항목("쓰는 중" 카드)을 한꺼번에 요청하고, 끝나는 대로 카드를 바꿔 끼운다
+(function () {
+  var csrfHeader = '{{_csrf.headerName}}';
+  var csrfToken = '{{_csrf.token}}';
+  var grid = document.getElementById('ft-grid');
+
+  function failMarkup(card) {
+    var box = card.querySelector('.ft-wait, .ft-fail');
+    var fail = document.createElement('div');
+    fail.className = 'ft-fail';
+    fail.setAttribute('role', 'alert');
+    var p = document.createElement('p');
+    p.textContent = '지금은 풀이를 만들 수 없어요. 잠시 뒤 다시 시도해 주세요.';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ft-retry';
+    btn.textContent = '다시 시도';
+    fail.appendChild(p);
+    fail.appendChild(btn);
+    if (box) box.replaceWith(fail); else card.appendChild(fail);
+    card.removeAttribute('data-pending');
+    card.removeAttribute('aria-busy');
+  }
+
+  function waitMarkup(card) {
+    var box = card.querySelector('.ft-fail');
+    var wait = document.createElement('div');
+    wait.className = 'ft-wait';
+    wait.setAttribute('role', 'status');
+    wait.innerHTML = '<span class="ft-spin" aria-hidden="true"></span>';
+    wait.appendChild(document.createTextNode('풀이를 쓰는 중이에요. 30초~1분쯤 걸려요.'));
+    if (box) box.replaceWith(wait);
+    card.setAttribute('aria-busy', 'true');
+  }
+
+  function load(card) {
+    var headers = {};
+    headers[csrfHeader] = csrfToken;
+    fetch('/fortune/' + encodeURIComponent(card.getAttribute('data-key')), {
+      method: 'POST', headers: headers, credentials: 'same-origin'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (html) {
+      var tpl = document.createElement('template');
+      tpl.innerHTML = html;
+      var next = tpl.content.querySelector('.ft-card'); // 로그인이 풀려 다른 화면이 오면 null → 실패 처리
+      if (!next) throw new Error('카드가 아닌 응답');
+      next.classList.add('mo-arrive'); // 도착 연출: 카드 → 문단 → 올해의 한마디 순서로 (static/css/motion.css)
+      card.replaceWith(next);
+    }).catch(function () {
+      failMarkup(card);
+    });
+  }
+
+  grid.querySelectorAll('.ft-card[data-pending]').forEach(load);
+
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ft-retry');
+    if (!btn) return;
+    var card = btn.closest('.ft-card');
+    waitMarkup(card);
+    load(card);
+  });
+})();
+</script>
+</body>
+</html>

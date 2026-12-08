@@ -1,0 +1,8 @@
+# 이미지에 넣지 않을 것 (개발용 DB, 빌드 결과, 업로드 파일, 문서)
+.gradle
+build
+data
+uploads
+docs
+.idea
+*.iml

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 가입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+/* 성별·달력 선택: 고른 쪽이 초록으로 채워진다 (디자인 확정본의 선택/미선택 모양 그대로) */
+.su-choice{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #C2A68C;border-radius:4px;background:#FBFAF6;font-size:15px;cursor:pointer}
+.su-choice input{accent-color:#4A6E57}
+.su-choice:has(input:checked){border:1.5px solid #4A6E57;background:#4A6E57;color:#FFFFFF}
+.su-choice:has(input:checked) input{accent-color:#FFFFFF}
+.su-choice:has(input:focus-visible){outline:2px solid #365442;outline-offset:2px}
+/* 태어난 시: '모름'이면 비활성(디자인의 회색 상태), 아니면 일반 입력칸 */
+#su-time{flex:1 1 240px;min-height:48px;padding:0 12px;border:1px solid #C2A68C;border-radius:4px;background:#FBFAF6;color:#2F3D34;font:inherit}
+#su-time:disabled{border-color:#DCCBB2;background:#EFE9DF;color:#5A5C52}
+/* 오류가 난 칸은 경고색 테두리 */
+[aria-invalid="true"]{border-color:#A5533A !important}
+.su-error{margin:0;font-size:13px;color:#A5533A}
+/* 약관 모달 */
+#terms-dialog{max-width:520px;width:calc(100% - 32px);border:1px solid #C2A68C;border-radius:6px;background:#FBFAF6;color:#2F3D34;padding:28px;box-sizing:border-box;font-family:'Noto Sans KR',sans-serif}
+#terms-dialog::backdrop{background:rgba(47,61,52,.55)}
+#terms-dialog h2{margin:0 0 4px;font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700}
+#terms-dialog h3{margin:18px 0 6px;font-size:15px;font-weight:700}
+#terms-dialog p,#terms-dialog li{font-size:14px;line-height:1.7;color:#5A5C52}
+#terms-dialog ul{margin:0;padding-left:18px}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-wrap: wrap">
+  <aside aria-hidden="true" style="flex: 1 1 420px; position: relative; overflow: hidden; background: #E6D8C3; min-height: 360px">
+    <div style="position: absolute; left: 50%; top: 110px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #F1E7D6 0%, #C2A68C 65%, #A88B6E 100%)"></div>
+    <svg width="260" height="170" viewBox="0 0 300 200" style="position: absolute; right: 30px; top: 60px">
+      <path d="M300 20 C240 30 200 60 170 90 C140 120 110 130 60 135 M200 62 C215 90 230 100 260 108" fill="none" stroke="#2F3D34" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#4A6E57"><circle cx="176" cy="84" r="5"/><circle cx="184" cy="78" r="5"/><circle cx="186" cy="88" r="5"/><circle cx="178" cy="94" r="5"/><circle cx="171" cy="90" r="5"/></g>
+      <g fill="#4A6E57"><circle cx="96" cy="127" r="5"/><circle cx="104" cy="121" r="5"/><circle cx="106" cy="131" r="5"/><circle cx="98" cy="137" r="5"/><circle cx="91" cy="133" r="5"/></g>
+    </svg>
+    <div style="position: absolute; left: 8%; top: 420px; width: 300px; height: 56px; border-radius: 999px; background: #4A6E57"></div>
+    <div style="position: absolute; left: 22%; top: 466px; width: 280px; height: 44px; border-radius: 999px; background: #C2A68C"></div>
+    <div style="position: absolute; left: 4%; top: 380px; width: 150px; height: 34px; border-radius: 999px; background: #2F3D34"></div>
+    <svg viewBox="0 0 600 300" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 300px">
+      <path d="M0 200 L70 140 L130 170 L210 90 L280 150 L350 110 L430 180 L520 100 L600 140 L600 300 L0 300Z" fill="#2F3D34" opacity="0.14"/>
+      <path d="M0 240 C90 200 170 230 260 205 C360 180 440 230 600 196 L600 300 L0 300Z" fill="#2F3D34" opacity="0.26"/>
+      <path d="M0 300 L0 280 C150 250 330 296 600 262 L600 300Z" fill="#2F3D34"/>
+    </svg>
+    <div style="position: absolute; left: 40px; top: 40px; writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4em; padding: 14px 8px; background: #F5F5F0">運命研究所 入門</div>
+  </aside>
+
+  <main style="flex: 1 1 480px; min-width: 0; padding: 48px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; max-width: 760px">
+    <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2F3D34">
+      <span style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #4A6E57; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 19px; color: #4A6E57">運</span>
+      <span style="font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px; letter-spacing: 0.2em">운명연구소</span>
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 34px; font-weight: 900">운명을 읽을 준비</h1>
+      <p style="margin: 0; font-size: 15px; color: #5A5C52">생년월일과 태어난 시를 알려주시면 사주 원국을 계산해 둡니다.</p>
+    </div>
+
+    <form method="post" action="/signup" novalidate style="display: flex; flex-direction: column; gap: 22px">
+      {{! Spring Security CSRF 토큰 (POST 폼에는 꼭 넣는다) }}
+      <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+      {{! 체크박스는 체크를 풀면 아예 전송되지 않는다. "_이름" 표시가 오면 Spring이 그 값을 false로 바꿔 준다 }}
+      <input type="hidden" name="_birthTimeUnknown" value="on">
+      <input type="hidden" name="_agreeTerms" value="on">
+      {{#hasErrors}}<p role="alert" style="margin: 0; font-size: 14px; color: #A5533A; background: #FBFAF6; border: 1px solid #A5533A; padding: 10px 12px; border-radius: 4px">입력한 내용을 다시 확인해 주세요.</p>{{/hasErrors}}
+      <fieldset style="border: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <legend style="font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 17px; padding: 0 0 12px">계정</legend>
+        <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px"><label for="su-email" style="font-size: 14px; font-weight: 500">이메일</label><input id="su-email" name="email" type="email" value="{{form.email}}" autocomplete="email" placeholder="name@example.com" {{#errors.email}}aria-invalid="true" aria-describedby="err-email"{{/errors.email}} style="min-height: 48px; padding: 0 14px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box">{{#errors.email}}<p id="err-email" class="su-error">{{.}}</p>{{/errors.email}}</div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="su-pw" style="font-size: 14px; font-weight: 500">비밀번호</label><input id="su-pw" name="password" type="password" autocomplete="new-password" placeholder="8자 이상" {{#errors.password}}aria-invalid="true" aria-describedby="err-pw"{{/errors.password}} style="min-height: 48px; padding: 0 14px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box">{{#errors.password}}<p id="err-pw" class="su-error">{{.}}</p>{{/errors.password}}</div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="su-name" style="font-size: 14px; font-weight: 500">이름(닉네임)</label><input id="su-name" name="name" type="text" value="{{form.name}}" autocomplete="nickname" placeholder="홍길동" {{#errors.name}}aria-invalid="true" aria-describedby="err-name"{{/errors.name}} style="min-height: 48px; padding: 0 14px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box">{{#errors.name}}<p id="err-name" class="su-error">{{.}}</p>{{/errors.name}}</div>
+      </fieldset>
+
+      <fieldset style="border: none; border-top: 1px solid #DCCBB2; margin: 0; padding: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <legend style="font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 17px; padding: 0 0 12px">태어난 때</legend>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 14px; font-weight: 500">성별</span>
+          <div style="display: flex; gap: 8px">
+            <label class="su-choice"><input type="radio" name="gender" value="MALE" {{^form.genderFemale}}checked{{/form.genderFemale}}>남</label>
+            <label class="su-choice"><input type="radio" name="gender" value="FEMALE" {{#form.genderFemale}}checked{{/form.genderFemale}}>여</label>
+          </div>
+          {{#errors.gender}}<p class="su-error">{{.}}</p>{{/errors.gender}}
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 14px; font-weight: 500">달력</span>
+          <div style="display: flex; gap: 8px">
+            <label class="su-choice"><input type="radio" name="calendarType" value="SOLAR" {{^form.calendarLunar}}checked{{/form.calendarLunar}}>양력</label>
+            <label class="su-choice"><input type="radio" name="calendarType" value="LUNAR" {{#form.calendarLunar}}checked{{/form.calendarLunar}}>음력</label>
+          </div>
+          {{#errors.calendarType}}<p class="su-error">{{.}}</p>{{/errors.calendarType}}
+        </div>
+        <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px"><label for="su-birth" style="font-size: 14px; font-weight: 500">생년월일</label><input id="su-birth" name="birthDate" type="date" value="{{form.birthDateText}}" min="1900-01-01" {{#errors.birthDate}}aria-invalid="true"{{/errors.birthDate}}{{#errors.birthYearSupported}} aria-invalid="true"{{/errors.birthYearSupported}} style="min-height: 48px; padding: 0 14px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box">{{#errors.birthDate}}<p class="su-error">{{.}}</p>{{/errors.birthDate}}{{^errors.birthDate}}{{#errors.birthYearSupported}}<p class="su-error">{{.}}</p>{{/errors.birthYearSupported}}{{/errors.birthDate}}</div>
+        <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px">
+          <label for="su-time" style="font-size: 14px; font-weight: 500">태어난 시</label>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <select id="su-time" name="birthTime" {{#form.timeUnknownChecked}}disabled{{/form.timeUnknownChecked}} {{#errors.birthTimeSelected}}aria-invalid="true"{{/errors.birthTimeSelected}}>
+              <option value="">태어난 시 선택</option>
+              {{#sijinOptions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/sijinOptions}}
+            </select>
+            <label style="min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border: 1.5px solid #4A6E57; border-radius: 4px; background: #FBFAF6; font-size: 15px; font-weight: 500"><input id="su-time-unknown" type="checkbox" name="birthTimeUnknown" value="true" {{#form.timeUnknownChecked}}checked{{/form.timeUnknownChecked}} style="width: 18px; height: 18px; accent-color: #4A6E57">모름</label>
+          </div>
+          {{#errors.birthTimeSelected}}<p class="su-error">{{.}}</p>{{/errors.birthTimeSelected}}
+          <p style="margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #5A5C52; background: #E6D8C3; padding: 10px 12px; border-radius: 4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6E57" stroke-width="2" aria-hidden="true" style="flex: 0 0 16px; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>‘모름’을 선택하면 시주 없이 년·월·일주 6글자로 분석합니다. 나중에 내 정보에서 바꿀 수 있어요.</p>
+        </div>
+      </fieldset>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 44px"><input type="checkbox" name="agreeTerms" value="true" {{#form.termsChecked}}checked{{/form.termsChecked}} {{#errors.termsAgreed}}aria-invalid="true"{{/errors.termsAgreed}} style="width: 18px; height: 18px; accent-color: #4A6E57">이용약관 및 개인정보 수집·이용에 동의합니다 (필수)</label><button type="button" id="terms-open" style="min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: transparent; color: #2F3D34; font: inherit; font-size: 13px">약관 보기</button></div>
+        {{#errors.termsAgreed}}<p class="su-error">{{.}}</p>{{/errors.termsAgreed}}
+      </div>
+      <button type="submit" style="min-height: 54px; border: none; background: #2F3D34; color: #F5F5F0; font: inherit; font-weight: 700; font-size: 16px; border-radius: 4px 28px 4px 28px">가입하고 내 사주 보기 →</button>
+      <p style="margin: 0; text-align: center; font-size: 14px; color: #5A5C52">이미 계정이 있나요? <a href="/login">로그인</a></p>
+    </form>
+
+    {{! 약관 모달 (규칙 8: 간단한 모달) }}
+    <dialog id="terms-dialog" aria-labelledby="terms-title">
+      <h2 id="terms-title">이용약관 및 개인정보 수집·이용</h2>
+      <h3>이용약관</h3>
+      <p>운명연구소는 사주와 타로를 재미로 즐기는 서비스입니다. 결과는 참고용이며 중요한 결정의 근거가 될 수 없습니다.</p>
+      <h3>개인정보 수집·이용</h3>
+      <ul>
+        <li>수집 항목: 이메일, 비밀번호(암호화 저장), 이름(닉네임), 성별, 생년월일, 태어난 시</li>
+        <li>이용 목적: 회원 식별, 사주·궁합 분석, 타로 기록 관리</li>
+        <li>보유 기간: 회원 탈퇴 시까지</li>
+      </ul>
+      <form method="dialog" style="display: flex; justify-content: flex-end; margin-top: 20px">
+        <button type="submit" style="min-height: 44px; padding: 0 22px; border: none; border-radius: 4px; background: #4A6E57; color: #FFFFFF; font: inherit; font-weight: 700">닫기</button>
+      </form>
+    </dialog>
+    <script>
+      // '모름' 체크 시 시진 선택 막기 (막힌 select는 전송되지 않아 서버에 null로 간다)
+      (function () {
+        var unknown = document.getElementById('su-time-unknown');
+        var time = document.getElementById('su-time');
+        unknown.addEventListener('change', function () { time.disabled = unknown.checked; });
+        var dialog = document.getElementById('terms-dialog');
+        document.getElementById('terms-open').addEventListener('click', function () { dialog.showModal(); });
+      })();
+    </script>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{{!
+  공통 헤더 (메인·궁합·타로·기록·그룹에서 사용)
+  현재 페이지 메뉴에 초록 밑줄을 넣으려면 Controller에서 아래 값 중 하나를 true로 넣는다.
+  menuSaju / menuGunghap / menuTarot / menuRecords / menuGroup
+  화면 모션(등장·호버·타로 뒤집기)은 static/css/motion.css 에 모아 두고 여기서 불러온다.
+}}
+  <link rel="stylesheet" href="/css/motion.css">
+
+  <header style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <nav aria-label="주 메뉴 왼쪽" style="flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px">
+      <a href="/" {{#menuSaju}}aria-current="page" {{/menuSaju}}style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; {{#menuSaju}}color: #4A6E57; font-weight: 700; text-decoration: none; border-bottom: 2px solid #4A6E57{{/menuSaju}}{{^menuSaju}}color: #2F3D34; text-decoration: none{{/menuSaju}}">내 사주</a>
+      <a href="/gunghap" {{#menuGunghap}}aria-current="page" {{/menuGunghap}}style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; {{#menuGunghap}}color: #4A6E57; font-weight: 700; text-decoration: none; border-bottom: 2px solid #4A6E57{{/menuGunghap}}{{^menuGunghap}}color: #2F3D34; text-decoration: none{{/menuGunghap}}">궁합</a>
+      <a href="/tarot" {{#menuTarot}}aria-current="page" {{/menuTarot}}style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; {{#menuTarot}}color: #4A6E57; font-weight: 700; text-decoration: none; border-bottom: 2px solid #4A6E57{{/menuTarot}}{{^menuTarot}}color: #2F3D34; text-decoration: none{{/menuTarot}}">오늘의 타로</a>
+    </nav>
+    <a href="/" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #2F3D34">
+      <span style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #4A6E57; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 22px; color: #4A6E57">運</span>
+      <span style="font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px; letter-spacing: 0.3em; padding-left: 0.3em">운명연구소</span>
+    </a>
+    <nav aria-label="주 메뉴 오른쪽" style="flex: 1 1 260px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; font-size: 15px">
+      <a href="/records" {{#menuRecords}}aria-current="page" {{/menuRecords}}style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; {{#menuRecords}}color: #4A6E57; font-weight: 700; text-decoration: none; border-bottom: 2px solid #4A6E57{{/menuRecords}}{{^menuRecords}}color: #2F3D34; text-decoration: none{{/menuRecords}}">기록</a>
+      <a href="/group" {{#menuGroup}}aria-current="page" {{/menuGroup}}style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; {{#menuGroup}}color: #4A6E57; font-weight: 700; text-decoration: none; border-bottom: 2px solid #4A6E57{{/menuGroup}}{{^menuGroup}}color: #2F3D34; text-decoration: none{{/menuGroup}}">그룹</a>
+      {{! 내 정보: 아이콘을 누르면 이름·관리자 링크·로그아웃이 펼쳐진다 (loginName, loginAdmin은 LoginModelAdvice가 넣어 준다) }}
+      <details style="position: relative">
+        <summary aria-label="내 정보" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2F3D34; cursor: pointer; list-style: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></summary>
+        <div style="position: absolute; right: 0; top: 48px; z-index: 10; min-width: 180px; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 6px 18px rgba(47, 61, 52, 0.12); text-align: left">
+          <span style="padding: 6px 8px; font-size: 14px; font-weight: 700; color: #2F3D34; border-bottom: 1px solid #DCCBB2; margin-bottom: 4px">{{loginName}}님</span>
+          <a href="/mypage" {{#menuMypage}}aria-current="page" {{/menuMypage}}style="min-height: 40px; display: flex; align-items: center; padding: 0 8px; font-size: 14px; color: #4A6E57; text-decoration: none{{#menuMypage}}; font-weight: 700{{/menuMypage}}">마이 페이지</a>
+          {{#loginAdmin}}<a href="/admin/tarot" style="min-height: 40px; display: flex; align-items: center; padding: 0 8px; font-size: 14px; color: #4A6E57; text-decoration: none">관리자 페이지</a>{{/loginAdmin}}
+          <form method="post" action="/logout" style="margin: 0">
+            <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+            <button type="submit" style="width: 100%; min-height: 40px; padding: 0 8px; border: none; background: transparent; color: #2F3D34; font: inherit; font-size: 14px; text-align: left; cursor: pointer">로그아웃</button>
+          </form>
+        </div>
+      </details>
+      <style>summary::-webkit-details-marker{display:none}</style>
+    </nav>
+  </header>

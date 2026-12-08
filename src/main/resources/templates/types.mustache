@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 일간 성격 유형</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+.ty-card{min-width:0;background:#FBFAF6;border:1px solid #DCCBB2;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.ty-h2{margin:0;font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700}
+.ty-chip{font-size:13px;padding:5px 12px;border:1px solid #C2A68C;border-radius:99px;background:#FBFAF6;color:#2F3D34}
+.ty-label{margin:0 0 4px;font-size:13px;font-weight:700;color:#7A5F45}
+.ty-text{margin:0;font-size:15px;line-height:1.75;color:#40463F;word-break:keep-all}
+/* 10가지 유형: 누르면 펼쳐진다 */
+.ty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;align-items:start}
+.ty-item{background:#FBFAF6;border:1px solid #DCCBB2;border-radius:6px;scroll-margin-top:16px}
+.ty-item.mine{border:2px solid #4A6E57}
+.ty-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px;min-height:44px}
+.ty-item summary::-webkit-details-marker{display:none}
+.ty-item summary:focus-visible{outline:2px solid #365442;outline-offset:2px}
+.ty-hanja{flex:0 0 56px;height:56px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:26px;font-weight:900}
+.ty-item .body{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.ty-item[open] summary .more{transform:rotate(180deg)}
+.ty-friends{width:100%;border-collapse:collapse;font-size:14px}
+.ty-friends th{text-align:left;padding:10px 12px;background:#E6D8C3;white-space:nowrap}
+.ty-friends td{padding:10px 12px;border-top:1px solid #DCCBB2;vertical-align:middle}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+{{> layout/header}}
+
+  {{#types}}
+  <section aria-labelledby="ty-title" style="position: relative; overflow: hidden; min-height: 200px">
+    <div aria-hidden="true" style="position: absolute; right: 10%; top: 16px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E6D8C3 0%, #C2A68C 60%, #A88B6E 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; right: 20%; top: 110px; width: 260px; height: 36px; border-radius: 999px; background: #4A6E57"></div>
+    <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 130px"><path d="M0 150 L120 100 L220 130 L340 70 L440 120 L560 90 L680 140 L800 80 L920 120 L1040 50 L1140 110 L1200 90 L1200 200 L0 200Z" fill="#2F3D34" opacity="0.1"/><path d="M0 200 L0 186 C260 160 520 200 800 176 C960 162 1080 172 1200 160 L1200 200Z" fill="#2F3D34" opacity="0.22"/></svg>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 48px; display: flex; gap: 20px; align-items: flex-start">
+      <span aria-hidden="true" style="writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4em; padding: 12px 8px; background: #F5F5F0">日干</span>
+      <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 420px">
+        <p style="margin: 0; font-size: 14px; color: #7A5F45; letter-spacing: 0.12em; font-weight: 500">일간 성격 유형 · 10가지</p>
+        <h1 id="ty-title" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 900; line-height: 1.3">나는 {{me.hanja}} <span style="color: {{me.color}}">{{me.name}}</span></h1>
+        <p style="margin: 0; font-size: 15px; color: #5A5C52">태어난 날의 천간(일간)이 그 사람을 나타내는 글자예요. 일간 10글자를 자연에 빗대 유형으로 나눴어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-direction: column; gap: 24px">
+
+    {{! 나의 유형 }}
+    {{#me}}
+    <section aria-labelledby="ty-me" class="ty-card" style="border: 2px solid #4A6E57">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+        <span class="ty-hanja" style="flex-basis: 84px; height: 84px; font-size: 40px; color: {{color}}">{{hanja}}</span>
+        <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 240px">
+          <span style="font-size: 13px; color: #5A5C52">{{korean}} · {{elementText}}</span>
+          <h2 id="ty-me" class="ty-h2" style="font-size: 26px">{{name}}</h2>
+          <p class="ty-text" style="font-family: 'Noto Serif KR', serif; font-weight: 700; color: #2F3D34">{{summary}}</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">{{#strengths}}<span class="ty-chip">{{.}}</span>{{/strengths}}</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px">
+        <div><p class="ty-label">성격</p><p class="ty-text">{{trait}}</p></div>
+        <div><p class="ty-label">연애 스타일</p><p class="ty-text">{{love}}</p></div>
+        <div><p class="ty-label">조심할 점</p><p class="ty-text">{{caution}}</p></div>
+      </div>
+    </section>
+    {{/me}}
+
+    {{! 잘 맞는 유형 (천간합·정인·겁재로 계산) }}
+    <section aria-labelledby="ty-rel" class="ty-card">
+      <h2 id="ty-rel" class="ty-h2">나와 잘 맞는 유형</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px">
+        {{#relations}}
+        <a href="#type-{{key}}" class="ty-rel" style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #DCCBB2; border-radius: 6px; background: #F5F5F0; text-decoration: none; color: #2F3D34">
+          <span style="font-size: 13px; font-weight: 700; color: #7A5F45">{{label}}</span>
+          <span style="font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 900">{{hanja}} {{name}}</span>
+          <span style="font-size: 13px; color: #5A5C52">{{why}}</span>
+        </a>
+        {{/relations}}
+      </div>
+    </section>
+
+    {{! 그룹 친구들의 유형 }}
+    <section aria-labelledby="ty-friends" class="ty-card">
+      <h2 id="ty-friends" class="ty-h2">내 그룹 친구들의 유형</h2>
+      {{#hasFriends}}
+      <div style="overflow-x: auto">
+        <table class="ty-friends">
+          <thead><tr><th scope="col">친구</th><th scope="col">유형</th><th scope="col">나와의 관계</th></tr></thead>
+          <tbody>
+            {{#friends}}
+            <tr>
+              <td style="font-weight: 700">{{name}}</td>
+              <td><a href="#type-{{key}}" style="text-decoration: none; color: #2F3D34"><span style="font-family: 'Noto Serif KR', serif; font-weight: 900">{{hanja}}</span> {{typeName}}</a></td>
+              <td><span style="color: #5A5C52">{{sipSeongText}}</span>{{#badge}} <span style="font-size: 12px; font-weight: 700; color: #FFFFFF; background: #4A6E57; padding: 2px 8px; border-radius: 99px; white-space: nowrap">{{badge}}</span>{{/badge}}</td>
+            </tr>
+            {{/friends}}
+          </tbody>
+        </table>
+      </div>
+      {{/hasFriends}}
+      {{^hasFriends}}
+      <p class="ty-text" style="color: #5A5C52">{{#hasGroups}}아직 그룹에 다른 친구가 없어요. 초대 코드를 보내 친구를 불러 보세요.{{/hasGroups}}{{^hasGroups}}그룹에 들어가면 친구들의 유형을 여기서 한눈에 비교할 수 있어요.{{/hasGroups}} <a href="/group">그룹으로 가기 →</a></p>
+      {{/hasFriends}}
+    </section>
+
+    {{! 10가지 유형 전체 }}
+    <section aria-labelledby="ty-all" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="ty-all" class="ty-h2">10가지 유형 모두 보기</h2>
+      <div class="ty-grid">
+        {{#all}}
+        <details id="type-{{key}}" class="ty-item{{#mine}} mine{{/mine}}"{{#mine}} open{{/mine}}>
+          <summary>
+            <span class="ty-hanja" style="color: {{color}}">{{hanja}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1">
+              <span style="font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700">{{name}}{{#mine}} <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #4A6E57; padding: 2px 6px; border-radius: 3px; vertical-align: middle">나</span>{{/mine}}</span>
+              <span style="font-size: 13px; color: #5A5C52">{{korean}} · {{elementText}}</span>
+            </span>
+            <svg class="more" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A5F45" stroke-width="2" aria-hidden="true" style="flex: 0 0 16px; transition: transform .2s"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="body">
+            <p class="ty-text" style="font-weight: 700; color: #2F3D34">{{summary}}</p>
+            <p class="ty-text">{{trait}}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">{{#strengths}}<span class="ty-chip" style="font-size: 12px">{{.}}</span>{{/strengths}}</div>
+            <p class="ty-text"><strong style="color: #7A5F45">연애</strong> {{love}}</p>
+          </div>
+        </details>
+        {{/all}}
+      </div>
+    </section>
+  </main>
+  {{/types}}
+
+{{> layout/footer}}
+</div>
+<script>
+  // "잘 맞는 유형"이나 친구 표에서 유형을 누르면 아래 카드가 펼쳐진 채로 보이게
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="#type-"]');
+    if (!link) return;
+    var target = document.getElementById(link.getAttribute('href').slice(1));
+    if (target) target.open = true;
+  });
+</script>
+</body>
+</html>

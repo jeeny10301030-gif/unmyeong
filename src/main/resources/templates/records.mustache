@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+/* 종류 필터 (디자인의 알약 버튼 모양) */
+.rc-filter{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #C2A68C;background:transparent;color:#2F3D34;font-size:14px;display:flex;align-items:center;text-decoration:none}
+.rc-filter.on{border-color:#2F3D34;background:#2F3D34;color:#F5F5F0;font-weight:700}
+.rc-filter.dashed{border:1px dashed #4A6E57;color:#4A6E57}
+.rc-filter.dashed.on{border-style:solid;background:#4A6E57;color:#FFFFFF}
+.rc-filter:hover{color:inherit}
+/* 적중 체크 버튼: 고른 것은 채워진다 */
+.rc-hit{min-height:44px;padding:0 16px;border-radius:4px;background:transparent;color:#2F3D34;font:inherit;font-size:14px;cursor:pointer}
+.rc-hit.hit{border:1px solid #4A6E57}.rc-hit.hit[aria-pressed="true"]{background:#4A6E57;color:#FFFFFF}
+.rc-hit.soso{border:1px solid #C2A68C}.rc-hit.soso[aria-pressed="true"]{background:#C2A68C;color:#2F3D34}
+.rc-hit.miss{border:1px solid #A5533A}.rc-hit.miss[aria-pressed="true"]{background:#A5533A;color:#FFFFFF}
+.rc-page{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #DCCBB2;border-radius:4px;text-decoration:none;color:#2F3D34}
+.rc-page.on{border-color:#2F3D34;background:#2F3D34;color:#F5F5F0;font-weight:700}
+details.rc-change summary{list-style:none;cursor:pointer;font-size:13px;color:#4A6E57;text-decoration:underline;min-height:44px;display:flex;align-items:center}
+details.rc-change summary::-webkit-details-marker{display:none}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+{{> layout/header}}
+
+  <section aria-labelledby="rc-title" style="position: relative; overflow: hidden; height: 200px">
+    <div aria-hidden="true" style="position: absolute; right: 10%; top: 16px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E6D8C3 0%, #C2A68C 60%, #A88B6E 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; right: 20%; top: 110px; width: 260px; height: 36px; border-radius: 999px; background: #2F3D34"></div>
+    <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 130px"><path d="M0 150 L120 100 L220 130 L340 70 L440 120 L560 90 L680 140 L800 80 L920 120 L1040 50 L1140 110 L1200 90 L1200 200 L0 200Z" fill="#2F3D34" opacity="0.1"/><path d="M0 200 L0 186 C260 160 520 200 800 176 C960 162 1080 172 1200 160 L1200 200Z" fill="#2F3D34" opacity="0.22"/></svg>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 0; display: flex; gap: 20px; align-items: flex-start">
+      <span aria-hidden="true" style="writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4em; padding: 12px 8px">記錄</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 id="rc-title" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 900">기록</h1>
+        <p style="margin: 0; font-size: 16px; color: #5A5C52">날짜별 운세 일기 · 지난 타로가 맞았는지 체크하고 월별 적중률을 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  {{#records}}
+  <main style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-wrap: wrap; gap: 40px">
+    <section aria-label="기록 목록" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+        <nav aria-label="종류 필터" style="display: flex; flex-wrap: wrap; gap: 6px">
+          {{#filters}}<a href="{{url}}" class="rc-filter{{#selected}} on{{/selected}}{{#dashed}} dashed{{/dashed}}" {{#selected}}aria-current="page"{{/selected}}>{{label}}</a>{{/filters}}
+        </nav>
+        {{! 기간: 고르면 바로 그 달로 이동 (자바스크립트가 꺼져 있으면 "보기" 버튼) }}
+        <form method="get" action="/records" style="display: flex; align-items: center; gap: 8px; margin: 0">
+          <input type="hidden" name="type" value="{{type}}">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 14px">기간 <select name="month" onchange="this.form.submit()" style="min-height: 44px; padding: 0 10px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit">{{#monthOptions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/monthOptions}}</select></label>
+          <noscript><button type="submit" style="min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: transparent; font: inherit">보기</button></noscript>
+        </form>
+      </div>
+
+      {{#notice}}<p role="status" style="margin: 0; font-size: 14px; color: #2F3D34; background: #E9F0EB; padding: 10px 14px; border-radius: 4px">{{notice}}</p>{{/notice}}
+      {{#error}}<p role="alert" style="margin: 0; font-size: 14px; color: #A5533A; background: #FBFAF6; border: 1px solid #A5533A; padding: 10px 14px; border-radius: 4px">{{error}}</p>{{/error}}
+
+      {{#empty}}<p style="margin: 0; padding: 40px 20px; text-align: center; font-size: 15px; color: #5A5C52; background: #FBFAF6; border: 1px dashed #DCCBB2; border-radius: 6px">{{emptyMessage}}</p>{{/empty}}
+
+      {{#groups}}
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px">{{label}} <span style="flex: 1; border-top: 1px solid #DCCBB2"></span></h2>
+        {{#items}}
+
+        {{#tarot}}
+        {{! 타로 기록. 체크를 기다리는 카드는 초록 테두리 }}
+        <article style="display: flex; flex-direction: column; gap: 14px; background: #FBFAF6; border: {{#checkable}}1.5px solid #4A6E57{{/checkable}}{{^checkable}}1px solid #DCCBB2{{/checkable}}; border-radius: 6px; padding: 18px 20px">
+          <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+            <div aria-hidden="true" style="flex: 0 0 44px; height: 70px; border-radius: 5px; border: 1px solid #C2A68C; background: #2F3D34; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;{{#reversed}} transform: rotate(180deg);{{/reversed}}"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="#C2A68C" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M24 6v8M24 34v8M6 24h8M34 24h8"/></svg><span style="font-size: 8px; color: #C2A68C">{{roman}}</span></div>
+            <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: {{orientationColor}}; font-weight: 700">오늘의 타로 · {{orientation}}</span><span style="font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700">{{roman}} {{name}}</span><span style="font-size: 14px; color: #5A5C52">{{headline}}</span></div>
+            {{#waiting}}<span style="font-size: 13px; color: #5A5C52; background: #EFE7DA; padding: 8px 12px; border-radius: 99px">적중 체크는 내일 0시부터</span>{{/waiting}}
+            {{#checked}}<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; {{resultStyle}}; padding: 8px 12px; border-radius: 99px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>그날 체크 · {{resultLabel}}</span>{{/checked}}
+            <a href="/tarot/{{drawId}}" style="font-size: 14px; min-height: 44px; display: flex; align-items: center">다시 보기</a>
+          </div>
+          {{#checkable}}
+          <form method="post" action="/records/tarot/{{drawId}}/check" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px dashed #C2A68C; padding-top: 12px; margin: 0">
+            <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+            <input type="hidden" name="month" value="{{records.month}}"><input type="hidden" name="type" value="{{records.type}}"><input type="hidden" name="page" value="{{records.page}}">
+            <span style="font-size: 14px; font-weight: 700">{{prompt}}</span>
+            <div role="group" aria-label="적중 체크" style="display: flex; gap: 6px">
+              <button type="submit" name="result" value="HIT" class="rc-hit hit" aria-pressed="false">맞았다</button>
+              <button type="submit" name="result" value="SO_SO" class="rc-hit soso" aria-pressed="false">보통</button>
+              <button type="submit" name="result" value="MISS" class="rc-hit miss" aria-pressed="false">틀렸다</button>
+            </div>
+          </form>
+          {{/checkable}}
+          {{#checked}}
+          {{! 규칙 3: 체크 후에도 바꿀 수 있다 }}
+          <details class="rc-change" style="border-top: 1px dashed #DCCBB2; padding-top: 4px">
+            <summary>체크 바꾸기</summary>
+            <form method="post" action="/records/tarot/{{drawId}}/check" style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; margin: 0">
+              <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+              <input type="hidden" name="month" value="{{records.month}}"><input type="hidden" name="type" value="{{records.type}}"><input type="hidden" name="page" value="{{records.page}}">
+              <button type="submit" name="result" value="HIT" class="rc-hit hit" aria-pressed="{{#hitPressed}}true{{/hitPressed}}{{^hitPressed}}false{{/hitPressed}}">맞았다</button>
+              <button type="submit" name="result" value="SO_SO" class="rc-hit soso" aria-pressed="{{#soSoPressed}}true{{/soSoPressed}}{{^soSoPressed}}false{{/soSoPressed}}">보통</button>
+              <button type="submit" name="result" value="MISS" class="rc-hit miss" aria-pressed="{{#missPressed}}true{{/missPressed}}{{^missPressed}}false{{/missPressed}}">틀렸다</button>
+            </form>
+          </details>
+          {{/checked}}
+        </article>
+        {{/tarot}}
+
+        {{#gunghap}}
+        <article style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 18px 20px">
+          <span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: #4A6E57; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px">宮</span>
+          <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #7A5F45; font-weight: 700">궁합 · {{relationLabel}}</span><span style="font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700">나 × {{partnerName}} · {{totalScore}}점</span><span style="font-size: 14px; color: #5A5C52">{{summary}}</span></div>
+          <a href="/gunghap/{{gunghapId}}" style="font-size: 14px; min-height: 44px; display: flex; align-items: center">다시 보기</a>
+          <form method="post" action="/records/gunghap/{{gunghapId}}/remove" style="margin: 0" onsubmit="return confirm('이 궁합을 기록에서 뺄까요? 결과는 궁합 화면 주소로 다시 볼 수 있어요.');">
+            <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+            <input type="hidden" name="month" value="{{records.month}}"><input type="hidden" name="type" value="{{records.type}}"><input type="hidden" name="page" value="{{records.page}}">
+            <button type="submit" aria-label="이 기록 삭제" title="기록에서 빼기" style="width: 44px; height: 44px; border: none; background: transparent; color: #5A5C52; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+          </form>
+        </article>
+        {{/gunghap}}
+
+        {{#group}}
+        <article style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 18px 20px">
+          <span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: #2F3D34; color: #E6D8C3; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 18px">緣</span>
+          <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #7A5F45; font-weight: 700">그룹 궁합 · {{memberCount}}명</span><span style="font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700">{{groupName}} · 평균 {{averageScore}}점</span><span style="font-size: 14px; color: #5A5C52">{{summary}}</span></div>
+          <a href="/group/{{groupId}}" style="font-size: 14px; min-height: 44px; display: flex; align-items: center">다시 보기</a>
+          <form method="post" action="/records/group/{{groupRecordId}}/remove" style="margin: 0" onsubmit="return confirm('이 그룹 궁합을 기록에서 뺄까요? 그룹과 점수는 그대로 남아요.');">
+            <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+            <input type="hidden" name="month" value="{{records.month}}"><input type="hidden" name="type" value="{{records.type}}"><input type="hidden" name="page" value="{{records.page}}">
+            <button type="submit" aria-label="이 기록 삭제" title="기록에서 빼기" style="width: 44px; height: 44px; border: none; background: transparent; color: #5A5C52; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+          </form>
+        </article>
+        {{/group}}
+
+        {{/items}}
+      </div>
+      {{/groups}}
+
+      {{#hasPages}}
+      <nav aria-label="페이지" style="display: flex; justify-content: center; align-items: center; gap: 6px; padding-top: 8px">
+        {{#prevUrl}}<a href="{{prevUrl}}" aria-label="이전 페이지" class="rc-page">‹</a>{{/prevUrl}}
+        {{#pages}}<a href="{{url}}" class="rc-page{{#current}} on{{/current}}" {{#current}}aria-current="page"{{/current}}>{{number}}</a>{{/pages}}
+        {{#nextUrl}}<a href="{{nextUrl}}" aria-label="다음 페이지" class="rc-page">›</a>{{/nextUrl}}
+        <span style="font-size: 13px; color: #5A5C52; padding-left: 8px">한 페이지 10개</span>
+      </nav>
+      {{/hasPages}}
+    </section>
+
+    <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      {{#hitRate}}
+      <section aria-labelledby="rc-hit" style="background: #2F3D34; color: #F5F5F0; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden">
+        <div aria-hidden="true" style="position: absolute; right: -40px; top: 22px; width: 160px; height: 28px; border-radius: 999px; background: #4A6E57"></div>
+        <h2 id="rc-hit" style="position: relative; margin: 0; font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700">{{monthLabel}} 적중률</h2>
+        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Noto Serif KR', serif; font-size: 48px; font-weight: 900; color: #E6D8C3">{{rateText}}</span><span style="font-size: 13px; color: #D2CEC2">{{#hasChecked}}체크한 카드 {{checkedCount}}장 기준{{/hasChecked}}{{^hasChecked}}아직 체크한 카드가 없어요{{/hasChecked}}</span></div>
+        <div aria-hidden="true" style="display: flex; height: 14px; border-radius: 99px; overflow: hidden; background: #3E5C49">{{#hasChecked}}<div style="flex: {{hit}}; background: #8FB59B"></div><div style="flex: {{soSo}}; background: #C2A68C"></div><div style="flex: {{miss}}; background: #C98A72"></div>{{/hasChecked}}</div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; justify-content: space-between; font-size: 13px; color: #D2CEC2">
+          <li style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #8FB59B"></span>맞았다 {{hit}}</li>
+          <li style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #C2A68C"></span>보통 {{soSo}}</li>
+          <li style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #C98A72"></span>틀렸다 {{miss}}</li>
+        </ul>
+        <p style="margin: 0; font-size: 12px; line-height: 1.7; color: #D2CEC2; border-top: 1px solid #4A5A4F; padding-top: 12px">적중률 = 맞았다 ÷ 체크한 카드 (보통은 분모에만 포함)<br>체크는 뽑은 다음 날 0시부터 · 체크 후에도 변경 가능</p>
+      </section>
+      {{/hitRate}}
+
+      <section aria-labelledby="rc-month" style="background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 id="rc-month" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700">{{hitRate.monthLabel}}에 뽑은 카드</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 11px">
+          {{#monthCards}}<a href="/tarot/{{drawId}}" style="display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none"><div style="height: 78px; border-radius: 5px; border: 1px solid #C2A68C; background: #2F3D34; {{bandStyle}}"></div><span>{{label}}</span></a>{{/monthCards}}
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #5A5C52">카드 아래 색 띠 = 그날 체크한 적중 상태</p>
+      </section>
+    </aside>
+  </main>
+  {{/records}}
+
+{{> layout/footer}}
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{{! 궁합 결과 (1:1 궁합 gunghap.mustache, 그룹 멤버 쌍 group-pair.mustache 공통). 값: GunghapResultView }}
+    <section aria-labelledby="gh-result" style="position: relative; background: #2F3D34; color: #F5F5F0; border-radius: 6px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; overflow: hidden">
+      <div aria-hidden="true" style="position: absolute; right: -40px; bottom: 30px; width: 360px; height: 48px; border-radius: 999px; background: #4A6E57"></div>
+      <div aria-hidden="true" style="position: absolute; right: 60px; bottom: 0; width: 260px; height: 36px; border-radius: 999px 999px 0 0; background: #C2A68C"></div>
+      <div style="position: relative; flex: 0 0 180px; height: 180px; border-radius: 50%; border: 2px solid #C2A68C; display: flex; align-items: center; justify-content: center">
+        <div style="width: 150px; height: 150px; border-radius: 50%; background: #4A6E57; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: 'Noto Serif KR', serif"><span style="font-size: 14px; color: #E6D8C3">궁합 점수</span><span style="font-size: 30px; font-weight: 900">{{totalScore}}점</span></div>
+      </div>
+      <div style="position: relative; flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+        <h2 id="gh-result" style="margin: 0; font-size: 14px; color: #C2A68C; font-weight: 500; letter-spacing: 0.1em">{{title}}</h2>
+        <p style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 700; line-height: 1.45">{{summary}}</p>
+        <p style="margin: 0; font-size: 15px; color: #D2CEC2">{{dayMasterLine}}</p>
+        {{! 점수 근거 (디자인에 없던 한 줄: 점수가 어떻게 나왔는지 보여 주기 위해 추가) }}
+        <p style="margin: 0; font-size: 13px; color: #D2CEC2">{{scoreBreakdown}}</p>
+        {{#actions}}
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px">
+          {{#saved}}<button type="button" disabled style="min-height: 46px; padding: 0 20px; border: none; border-radius: 4px; background: #C2A68C; color: #2F3D34; font: inherit; font-weight: 700; opacity: 0.75">기록에 저장됨 ✓</button>{{/saved}}
+          {{^saved}}<form method="post" action="/gunghap/{{id}}/save" style="margin: 0"><input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}"><button type="submit" style="min-height: 46px; padding: 0 20px; border: none; border-radius: 4px; background: #C2A68C; color: #2F3D34; font: inherit; font-weight: 700">기록에 저장</button></form>{{/saved}}
+          <button type="button" id="gh-copy" data-path="/gunghap/{{id}}" style="min-height: 46px; padding: 0 20px; border: 1px solid #C2A68C; border-radius: 4px; background: transparent; color: #F5F5F0; font: inherit">결과 링크 복사</button>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #D2CEC2">궁합 결과는 계산할 때 자동 저장돼 다시 열어도 바로 보여요. 내 기록에는 ‘기록에 저장’을 눌러야 남아요.</p>
+        {{/actions}}
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+      <section aria-labelledby="gh-ohaeng" style="min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <h2 id="gh-ohaeng" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">오행 비교</h2>
+        <div style="display: flex; gap: 16px; font-size: 13px; color: #5A5C52"><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; background: #4A6E57; border-radius: 2px"></span>{{leftLegend}}</span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; background: #C2A68C; border-radius: 2px"></span>{{rightLegend}}</span></div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; text-align: center; font-size: 14px">
+          {{#ohaengBars}}
+          <div style="display: flex; flex-direction: column; gap: 8px"><div role="img" aria-label="{{label}} 나 {{myCount}}개, 상대 {{partnerCount}}개" style="height: 110px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; border-bottom: 1px solid #2F3D34"><div style="width: 16px; height: {{myHeight}}; background: #4A6E57"></div><div style="width: 16px; height: {{partnerHeight}}; background: #C2A68C"></div></div><span>{{label}}</span></div>
+          {{/ohaengBars}}
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #40463F; line-height: 1.7">{{complementText}}</p>
+      </section>
+
+      <section aria-labelledby="gh-detail" style="min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <h2 id="gh-detail" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">자세한 풀이</h2>
+        <div style="display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid #2F3D34; border-bottom: 1px solid #DCCBB2"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 4px; background: #4A6E57; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900">性</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700">성향</span><span style="font-size: 14px; color: #5A5C52; line-height: 1.6">{{trait}}</span></div></div>
+        <div style="display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid #DCCBB2"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 4px; background: #C2A68C; color: #2F3D34; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900">緣</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700">관계의 흐름</span><span style="font-size: 14px; color: #5A5C52; line-height: 1.6">{{flow}}</span></div></div>
+        <div style="display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid #DCCBB2"><span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 4px; background: #2F3D34; color: #E6D8C3; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 900">愼</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700">조심할 점</span><span style="font-size: 14px; color: #5A5C52; line-height: 1.6">{{caution}}</span></div></div>
+      </section>
+    </div>

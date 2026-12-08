@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 그룹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+/* "+ 새 그룹 만들기": 누르면 이름 입력칸이 펼쳐진다 */
+details.gp-new summary{list-style:none;min-height:48px;border:1.5px dashed #4A6E57;color:#4A6E57;font-weight:700;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+details.gp-new summary::-webkit-details-marker{display:none}
+details.gp-new[open] summary{border-style:solid}
+.gp-cell{display:inline-block;padding:8px 12px;border-radius:99px;color:#2F3D34;text-decoration:none}
+.gp-cell:hover{outline:2px solid #365442;outline-offset:2px;color:inherit}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden">
+{{> layout/header}}
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 72px; display: flex; flex-wrap: wrap; gap: 32px">
+    <aside aria-labelledby="gp-list" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span aria-hidden="true" style="writing-mode: vertical-rl; border: 2px solid #4A6E57; color: #4A6E57; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 14px; letter-spacing: 0.4em; padding: 10px 6px">同緣</span>
+        <h1 id="gp-list" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 900">내 그룹</h1>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+        {{#groups}}
+        {{#selected}}<li><a href="/group/{{id}}" aria-current="page" style="min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 6px; background: #2F3D34; color: #F5F5F0; text-decoration: none"><span style="font-weight: 700">{{name}}</span><span style="font-size: 13px; color: #D2CEC2">{{memberCount}}명</span></a></li>{{/selected}}
+        {{^selected}}<li><a href="/group/{{id}}" style="min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 6px; background: #FBFAF6; border: 1px solid #DCCBB2; color: #2F3D34; text-decoration: none"><span>{{name}}</span><span style="font-size: 13px; color: #5A5C52">{{memberCount}}명</span></a></li>{{/selected}}
+        {{/groups}}
+      </ul>
+      {{#error}}<p role="alert" style="margin: 0; font-size: 13px; color: #A5533A">{{error}}</p>{{/error}}
+      <details class="gp-new">
+        <summary>+ 새 그룹 만들기</summary>
+        <form method="post" action="/group" style="display: flex; gap: 6px; padding-top: 8px; margin: 0">
+          <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+          <label for="gp-new-name" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">그룹 이름</label>
+          <input id="gp-new-name" name="name" type="text" maxlength="20" placeholder="그룹 이름 (20자 이하)" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box">
+          <button type="submit" style="min-height: 44px; padding: 0 14px; border: none; border-radius: 4px; background: #4A6E57; color: #FFFFFF; font: inherit; font-weight: 700">만들기</button>
+        </form>
+      </details>
+      <form method="post" action="/group/join" style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #DCCBB2">
+        <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+        <label for="gp-code" style="font-size: 14px; font-weight: 500">초대 코드로 참여</label>
+        <div style="display: flex; gap: 6px"><input id="gp-code" name="code" type="text" placeholder="코드 입력" autocomplete="off" {{#joinError}}aria-invalid="true" aria-describedby="gp-code-err"{{/joinError}} style="flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid {{#joinError}}#A5533A{{/joinError}}{{^joinError}}#C2A68C{{/joinError}}; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box"><button type="submit" style="min-height: 44px; padding: 0 14px; border: none; border-radius: 4px; background: #4A6E57; color: #FFFFFF; font: inherit; font-weight: 700">참여</button></div>
+        {{#joinError}}<p id="gp-code-err" role="alert" style="margin: 0; font-size: 13px; color: #A5533A">{{joinError}}</p>{{/joinError}}
+      </form>
+    </aside>
+
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      {{#notice}}<p role="status" style="margin: 0; font-size: 14px; color: #2F3D34; background: #E9F0EB; padding: 10px 14px; border-radius: 4px">{{notice}}</p>{{/notice}}
+
+      {{^group}}
+      {{! 아직 그룹이 없을 때 }}
+      <section style="background: #FBFAF6; border: 1px dashed #C2A68C; border-radius: 6px; padding: 48px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #C2A68C; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; color: #7A5F45">緣</span>
+        <h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">아직 참여한 그룹이 없어요</h2>
+        <p style="margin: 0; font-size: 15px; color: #5A5C52; line-height: 1.7">왼쪽에서 새 그룹을 만들거나, 친구에게 받은 초대 코드로 참여하세요.<br>멤버가 모이면 서로의 궁합이 자동으로 계산돼요.</p>
+      </section>
+      {{/group}}
+
+      {{#group}}
+      <section aria-labelledby="gp-name" style="position: relative; overflow: hidden; background: #E6D8C3; border-radius: 6px; padding: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+        <div aria-hidden="true" style="position: absolute; right: 18%; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #F1E7D6 0%, #C2A68C 60%, #A88B6E 100%); opacity: 0.8"></div>
+        <div aria-hidden="true" style="position: absolute; right: -30px; bottom: 16px; width: 280px; height: 38px; border-radius: 999px; background: #4A6E57"></div>
+        <div style="position: relative; display: flex; flex-direction: column; gap: 10px">
+          <h2 id="gp-name" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 900">{{name}}</h2>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div style="display: flex">
+              {{#avatars}}<span title="{{name}}" style="width: 40px; height: 40px; border-radius: 50%; {{style}}; border: 2px solid #E6D8C3;{{^first}} margin-left: -10px;{{/first}} display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif KR', serif; font-weight: 700">{{initial}}</span>{{/avatars}}
+            </div>
+            <span style="font-size: 14px; color: #40463F">멤버 {{memberCount}}명 · 그룹장 {{ownerName}}</span>
+          </div>
+        </div>
+        <div style="position: relative; display: flex; align-items: center; gap: 8px; background: #FBFAF6; padding: 8px 8px 8px 16px; border-radius: 6px; border: 1px solid #C2A68C">
+          <span style="font-size: 13px; color: #5A5C52">초대 코드</span><span id="gp-invite" style="font-family: 'Noto Serif KR', serif; font-weight: 700; letter-spacing: 0.1em">{{inviteCode}}</span>
+          <button type="button" id="gp-copy" style="min-height: 40px; padding: 0 14px; border: none; border-radius: 4px; background: #2F3D34; color: #F5F5F0; font: inherit; font-size: 14px">복사</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="gp-matrix" style="background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px"><h2 id="gp-matrix" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">멤버별 궁합표</h2><span style="font-size: 13px; color: #5A5C52">멤버가 들어오면 쌍마다 자동 계산·저장 · 위쪽 칸만 표시 · 칸을 누르면 풀이로 이동</span></div>
+        {{^hasPairs}}<p style="margin: 0; font-size: 14px; color: #5A5C52">아직 멤버가 한 명뿐이에요. 초대 코드를 보내 친구를 불러 보세요.</p>{{/hasPairs}}
+        {{#hasPairs}}
+        <div style="overflow-x: auto">
+          <table style="width: 100%; min-width: 520px; border-collapse: collapse; text-align: center; font-size: 15px">
+            <thead><tr><th scope="col" style="padding: 12px; border-bottom: 1px solid #2F3D34"></th>{{#headers}}<th scope="col" style="padding: 12px; border-bottom: 1px solid #2F3D34; font-family: 'Noto Serif KR', serif">{{.}}</th>{{/headers}}</tr></thead>
+            <tbody>
+              {{#rows}}
+              <tr><th scope="row" style="padding: 12px;{{^last}} border-bottom: 1px solid #DCCBB2;{{/last}} font-family: 'Noto Serif KR', serif; text-align: left">{{name}}</th>{{#cells}}{{#self}}<td style="padding: 8px;{{^lastRow}} border-bottom: 1px solid #DCCBB2;{{/lastRow}} background: #EFE7DA; color: #5A5C52">—</td>{{/self}}{{#lower}}<td style="padding: 8px;{{^lastRow}} border-bottom: 1px solid #DCCBB2;{{/lastRow}} background: #EFE7DA"></td>{{/lower}}{{#score}}<td style="padding: 8px;{{^lastRow}} border-bottom: 1px solid #DCCBB2;{{/lastRow}}"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 4px"><a href="{{url}}" class="gp-cell" style="{{chipStyle}}" aria-label="{{value}}점, {{tierLabel}}{{#best}}, 찰떡궁합{{/best}}{{#worst}}, 주의할 짝{{/worst}} — 풀이 보기">{{value}}</a>{{#best}}<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #2F3D34; padding: 2px 8px; border-radius: 3px">찰떡궁합</span>{{/best}}{{#worst}}<span style="font-size: 11px; font-weight: 700; color: #A5533A; border: 1px solid #A5533A; padding: 1px 8px; border-radius: 3px">주의할 짝</span>{{/worst}}</span></td>{{/score}}{{/cells}}</tr>
+              {{/rows}}
+            </tbody>
+          </table>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #5A5C52"><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #4A6E57"></span>잘 맞음 (75점 이상)</span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #E6D8C3"></span>보통 (50~74점)</span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #FBFAF6; border: 1px solid #A5533A"></span>노력 필요 (50점 미만)</span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #2F3D34; padding: 1px 6px; border-radius: 3px">찰떡궁합</span>최고점 한 쌍</span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 700; color: #A5533A; border: 1px solid #A5533A; padding: 0 6px; border-radius: 3px">주의할 짝</span>최저점 한 쌍</span></div>
+        {{/hasPairs}}
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+        <section aria-labelledby="gp-ohaeng" style="background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+          <h2 id="gp-ohaeng" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">그룹 오행</h2>
+          <div aria-hidden="true" style="display: flex; height: 28px; border-radius: 99px; overflow: hidden">
+            {{#ohaeng}}<div style="flex: {{count}}; background: {{color}}"></div>{{/ohaeng}}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #40463F">{{#ohaeng}}<span>{{label}} {{count}}</span>{{/ohaeng}}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 12px; border-radius: 99px; background: #4A6E57; color: #FFFFFF">{{strongest}}</span>{{#weakest}}<span style="font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1.5px dashed #A5533A; color: #A5533A">{{weakest}}</span>{{/weakest}}</div>
+          <p style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700; line-height: 1.6">“{{ohaengSummary}}”</p>
+        </section>
+        <section aria-labelledby="gp-sum" style="background: #2F3D34; color: #F5F5F0; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+          <div aria-hidden="true" style="position: absolute; left: -30px; bottom: 16px; width: 220px; height: 30px; border-radius: 999px; background: #C2A68C"></div>
+          <h2 id="gp-sum" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700">그룹 총평{{#averageScore}} <span style="font-size: 15px; color: #C2A68C; font-weight: 500">평균 {{averageScore}}점</span>{{/averageScore}}</h2>
+          <p style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 18px; line-height: 1.6">{{summary}}</p>
+          {{#hasPairs}}
+          {{#saved}}<form method="post" action="/group/{{id}}/save" style="position: relative; margin: 0"><input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}"><button type="submit" style="min-height: 44px; padding: 0 18px; border: 1px solid #C2A68C; border-radius: 4px; background: #C2A68C; color: #2F3D34; font: inherit; font-weight: 700">기록에 저장됨 ✓ · 지금 점수로 다시 저장</button></form>{{/saved}}
+          {{^saved}}<form method="post" action="/group/{{id}}/save" style="position: relative; margin: 0"><input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}"><button type="submit" style="min-height: 44px; padding: 0 18px; border: 1px solid #C2A68C; border-radius: 4px; background: transparent; color: #F5F5F0; font: inherit">기록에 저장</button></form>{{/saved}}
+          <p style="position: relative; margin: 0; font-size: 12px; color: #D2CEC2">점수는 이미 저장돼 있어요. 이 버튼은 내 기록에 남기는 용도예요.</p>
+          {{/hasPairs}}
+        </section>
+      </div>
+      {{/group}}
+    </div>
+  </main>
+
+{{> layout/footer}}
+</div>
+<script>
+  (function () {
+    var copy = document.getElementById('gp-copy');
+    if (!copy) return;
+    copy.addEventListener('click', function () {
+      var code = document.getElementById('gp-invite').textContent.trim();
+      navigator.clipboard.writeText(code).then(function () {
+        copy.textContent = '복사됨';
+      }, function () {
+        window.prompt('아래 코드를 복사해 주세요', code);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <!-- H2(개발용)로 실행. 프로필을 정하지 않으면 application.properties 의 기본값 h2 -->
+  <configuration default="false" name="UnmyeongApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="unmyeong.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.unmyeong.UnmyeongApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

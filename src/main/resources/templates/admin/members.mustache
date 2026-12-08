@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 관리자 · 회원 목록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+.ad-page{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #DCCBB2;border-radius:4px;text-decoration:none;color:#2F3D34}
+.ad-page.on{border-color:#2F3D34;background:#2F3D34;color:#F5F5F0;font-weight:700}
+.mb-td{padding:12px 14px;border-top:1px solid #DCCBB2;vertical-align:middle}
+.mb-num{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-wrap: wrap">
+{{> admin/sidebar}}
+
+  <main style="flex: 999 1 720px; min-width: 0; padding: 32px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    {{#list}}
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid #2F3D34; padding-bottom: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #7A5F45; font-weight: 700">관리자 · 회원 <span style="font-size: 11px; color: #FFFFFF; background: #4A6E57; padding: 2px 8px; border-radius: 3px; letter-spacing: 0.05em">ROLE_ADMIN</span></p><h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 900">회원 목록 <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 16px; font-weight: 500; color: #5A5C52">조회 전용</span></h1></div>
+      <form method="get" action="/admin/members" role="search" style="margin: 0">
+        <label for="mb-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">회원 검색</label>
+        <input id="mb-search" name="q" type="search" value="{{q}}" placeholder="이름 또는 이메일 검색" style="width: 240px; min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box">
+      </form>
+    </header>
+
+    {{! 위쪽 요약 }}
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <div style="flex: 1 1 180px; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5A5C52">전체 회원</span><span style="font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 900">{{totalMembers}}<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 500"> 명</span></span></div>
+      <div style="flex: 1 1 180px; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5A5C52">관리자</span><span style="font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 900">{{adminCount}}<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 500"> 명</span></span></div>
+      <p style="flex: 2 1 280px; margin: 0; align-self: stretch; display: flex; align-items: center; padding: 12px 16px; border: 1px dashed #C2A68C; border-radius: 6px; font-size: 13px; line-height: 1.6; color: #5A5C52">조회만 할 수 있어요. 비밀번호는 저장된 암호문도 보이지 않고, 회원 수정·삭제·권한 변경은 지원하지 않아요.</p>
+    </div>
+
+    <section aria-label="회원 목록" style="background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; overflow-x: auto">
+      <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px">
+        <thead><tr style="background: #E6D8C3; text-align: left; white-space: nowrap">
+          <th scope="col" style="padding: 12px 14px; width: 56px">번호</th>
+          <th scope="col" style="padding: 12px 14px">이름</th>
+          <th scope="col" style="padding: 12px 14px">이메일</th>
+          <th scope="col" style="padding: 12px 14px">가입일</th>
+          <th scope="col" style="padding: 12px 14px">일주</th>
+          <th scope="col" style="padding: 12px 14px; text-align: right">타로</th>
+          <th scope="col" style="padding: 12px 14px; text-align: right">궁합</th>
+          <th scope="col" style="padding: 12px 14px; text-align: right">그룹</th>
+        </tr></thead>
+        <tbody>
+          {{#rows}}
+          <tr>
+            <td class="mb-td" style="color: #5A5C52">{{id}}</td>
+            <td class="mb-td" style="font-weight: 700; white-space: nowrap">{{name}}{{#admin}} <span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #4A6E57; padding: 2px 6px; border-radius: 3px; white-space: nowrap">관리자</span>{{/admin}}</td>
+            <td class="mb-td" style="color: #40463F; word-break: break-all">{{email}}</td>
+            <td class="mb-td" style="color: #5A5C52; white-space: nowrap">{{joinedText}}</td>
+            <td class="mb-td" style="white-space: nowrap"><span style="font-family: 'Noto Serif KR', serif">{{dayPillarText}}</span> <span style="font-size: 12px; color: #7A5F45">{{letterText}}</span></td>
+            <td class="mb-td mb-num">{{tarotCount}}</td>
+            <td class="mb-td mb-num">{{gunghapCount}}</td>
+            <td class="mb-td mb-num">{{groupCount}}</td>
+          </tr>
+          {{/rows}}
+          {{#empty}}<tr><td colspan="8" style="padding: 24px 14px; border-top: 1px solid #DCCBB2; text-align: center; color: #5A5C52">{{summary}}</td></tr>{{/empty}}
+        </tbody>
+      </table>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #DCCBB2; font-size: 13px; color: #5A5C52"><span>{{summary}} · 최근 가입 순</span><nav aria-label="회원 목록 페이지" style="display: flex; gap: 4px">{{#prevUrl}}<a href="{{prevUrl}}" aria-label="이전 페이지" class="ad-page">‹</a>{{/prevUrl}}{{#pages}}<a href="{{url}}" class="ad-page{{#current}} on{{/current}}" {{#current}}aria-current="page"{{/current}}>{{number}}</a>{{/pages}}{{#nextUrl}}<a href="{{nextUrl}}" aria-label="다음 페이지" class="ad-page">›</a>{{/nextUrl}}</nav></div>
+    </section>
+    {{/list}}
+  </main>
+</div>
+</body>
+</html>

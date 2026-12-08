@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명연구소 · 관리자 · 타로 카드 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F0}
+a{color:#4A6E57}a:hover{color:#365442}
+.ad-page{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #DCCBB2;border-radius:4px;text-decoration:none;color:#2F3D34}
+.ad-page.on{border-color:#2F3D34;background:#2F3D34;color:#F5F5F0;font-weight:700}
+.ad-edit{min-height:40px;padding:0 12px;border:1px solid #C2A68C;border-radius:4px;background:transparent;font-size:13px;color:#2F3D34;display:inline-flex;align-items:center;text-decoration:none}
+.ad-edit.on{border:none;background:#4A6E57;color:#FFFFFF}
+.ad-err{margin:0;font-size:12px;color:#A5533A}
+[aria-invalid="true"]{border-color:#A5533A !important}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F5F5F0; color: #2F3D34; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-wrap: wrap">
+{{> admin/sidebar}}
+
+  <main style="flex: 999 1 720px; min-width: 0; padding: 32px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid #2F3D34; padding-bottom: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #7A5F45; font-weight: 700">관리자 · 콘텐츠 <span style="font-size: 11px; color: #FFFFFF; background: #4A6E57; padding: 2px 8px; border-radius: 3px; letter-spacing: 0.05em">ROLE_ADMIN</span></p><h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 900">타로 카드 관리 <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 16px; font-weight: 500; color: #5A5C52">메이저 아르카나 22장</span></h1></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <form method="get" action="/admin/tarot" role="search" style="margin: 0">
+          <label for="ad-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">카드 검색</label>
+          <input id="ad-search" name="q" type="search" value="{{list.q}}" placeholder="카드 이름 검색" style="width: 220px; min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FBFAF6; font: inherit; box-sizing: border-box">
+        </form>
+        <a href="/admin/tarot?new" style="min-height: 44px; padding: 0 14px; border: 1.5px dashed #7A5F45; border-radius: 4px; background: transparent; color: #2F3D34; font-weight: 700; display: flex; align-items: center; gap: 8px; text-decoration: none; box-sizing: border-box">+ 카드 추가 <span style="font-size: 11px; font-weight: 700; color: #7A5F45; border: 1px solid #C2A68C; padding: 1px 6px; border-radius: 3px">선택 기능</span></a>
+      </div>
+    </header>
+
+    {{#notice}}<p role="status" style="margin: 0; font-size: 14px; color: #4A6E57; background: #E9F0EB; padding: 10px 14px; border-radius: 4px">{{notice}}</p>{{/notice}}
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      {{#list}}
+      <section aria-label="카드 목록" style="flex: 3 1 480px; min-width: 0; background: #FBFAF6; border: 1px solid #DCCBB2; border-radius: 6px; overflow-x: auto">
+        <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px">
+          <thead><tr style="background: #E6D8C3; text-align: left"><th scope="col" style="padding: 12px 14px; width: 56px">번호</th><th scope="col" style="padding: 12px 14px">카드</th><th scope="col" style="padding: 12px 14px">정방향 해석</th><th scope="col" style="padding: 12px 14px">역방향 해석</th><th scope="col" style="padding: 12px 14px; width: 72px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">수정</span></th></tr></thead>
+          <tbody>
+            {{#rows}}
+            <tr{{#editing}} style="background: #E9F0EB"{{/editing}}>
+              <td style="padding: 12px 14px; border-top: 1px solid #DCCBB2;{{#editing}} border-left: 3px solid #4A6E57;{{/editing}} font-family: 'Noto Serif KR', serif">{{roman}}</td>
+              <td style="padding: 12px 14px; border-top: 1px solid #DCCBB2; font-weight: 700">{{name}}{{#hasImage}} <span title="이미지 있음" style="font-size: 11px; font-weight: 500; color: #7A5F45">· 이미지</span>{{/hasImage}}</td>
+              <td style="padding: 12px 14px; border-top: 1px solid #DCCBB2; color: {{#uprightEmpty}}#A5533A{{/uprightEmpty}}{{^uprightEmpty}}{{#editing}}#40463F{{/editing}}{{^editing}}#5A5C52{{/editing}}{{/uprightEmpty}}">{{#uprightEmpty}}미입력{{/uprightEmpty}}{{^uprightEmpty}}{{uprightShort}}{{/uprightEmpty}}</td>
+              <td style="padding: 12px 14px; border-top: 1px solid #DCCBB2; color: {{#reversedEmpty}}#A5533A{{/reversedEmpty}}{{^reversedEmpty}}{{#editing}}#40463F{{/editing}}{{^editing}}#5A5C52{{/editing}}{{/reversedEmpty}}">{{#reversedEmpty}}미입력{{/reversedEmpty}}{{^reversedEmpty}}{{reversedShort}}{{/reversedEmpty}}</td>
+              <td style="padding: 6px 14px; border-top: 1px solid #DCCBB2">{{#editing}}<span class="ad-edit on">편집 중</span>{{/editing}}{{^editing}}<a href="{{editUrl}}" class="ad-edit" aria-label="{{roman}} {{name}} 수정">수정</a>{{/editing}}</td>
+            </tr>
+            {{/rows}}
+            {{#empty}}<tr><td colspan="5" style="padding: 24px 14px; border-top: 1px solid #DCCBB2; text-align: center; color: #5A5C52">{{summary}}</td></tr>{{/empty}}
+          </tbody>
+        </table>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #DCCBB2; font-size: 13px; color: #5A5C52"><span>{{summary}}</span><nav aria-label="카드 목록 페이지" style="display: flex; gap: 4px">{{#prevUrl}}<a href="{{prevUrl}}" aria-label="이전 페이지" class="ad-page">‹</a>{{/prevUrl}}{{#pages}}<a href="{{url}}" class="ad-page{{#current}} on{{/current}}" {{#current}}aria-current="page"{{/current}}>{{number}}</a>{{/pages}}{{#nextUrl}}<a href="{{nextUrl}}" aria-label="다음 페이지" class="ad-page">›</a>{{/nextUrl}}</nav></div>
+      </section>
+      {{/list}}
+
+      {{^panel}}
+      <section style="flex: 2 1 340px; min-width: 0; background: #FBFAF6; border: 1px dashed #C2A68C; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: #5A5C52; font-size: 14px; line-height: 1.7">
+        <h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700; color: #2F3D34">카드 수정</h2>
+        <p style="margin: 0">왼쪽 목록에서 ‘수정’을 누르면 여기에서 이름·이미지·키워드·해석을 고칠 수 있어요.</p>
+      </section>
+      {{/panel}}
+
+      {{#panel}}
+      <section aria-labelledby="ad-edit" style="flex: 2 1 340px; min-width: 0; background: #FBFAF6; border: 1px solid #2F3D34; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <h2 id="ad-edit" style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700">{{title}}</h2>
+        {{#hasErrors}}<p role="alert" style="margin: 0; font-size: 13px; color: #A5533A; background: #FBFAF6; border: 1px solid #A5533A; padding: 8px 12px; border-radius: 4px">저장되지 않았어요. 아래 표시된 칸을 확인해 주세요.</p>{{/hasErrors}}
+        {{! 이미지 파일을 보내므로 multipart. CSRF 토큰은 숨은 칸으로 함께 보낸다 }}
+        <form method="post" action="{{action}}" enctype="multipart/form-data" novalidate style="display: flex; flex-direction: column; gap: 14px">
+          <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}">
+          <input type="hidden" name="q" value="{{list.q}}"><input type="hidden" name="page" value="{{list.page}}">
+          <input type="hidden" name="_resetImage" value="on">
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <div style="flex: 0 0 92px; height: 148px; border-radius: 6px; border: 1.5px solid #C2A68C; background: #2F3D34; color: #C2A68C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow: hidden; position: relative">
+              {{#imageUrl}}<img src="{{imageUrl}}" alt="현재 카드 이미지" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">{{/imageUrl}}
+              {{^imageUrl}}<span style="font-family: 'Noto Serif KR', serif; font-size: 12px">{{roman}}</span><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#C2A68C" stroke-width="1.4" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/><path d="M24 6v36M6 24h36M11.3 11.3l25.4 25.4M36.7 11.3L11.3 36.7"/></svg><span style="font-size: 11px">기본 그림</span>{{/imageUrl}}
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-name" style="font-size: 13px; font-weight: 500">카드 이름</label><input id="ad-name" name="name" type="text" maxlength="20" value="{{form.name}}" {{#errors.name}}aria-invalid="true"{{/errors.name}} style="min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit; box-sizing: border-box">{{#errors.name}}<p class="ad-err">{{.}}</p>{{/errors.name}}</div>
+              <div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-img" style="font-size: 13px; font-weight: 500">카드 이미지 <span style="font-weight: 400; color: #5A5C52">(PNG·JPG·WEBP, 2MB 이하)</span></label><input id="ad-img" name="image" type="file" accept="image/png,image/jpeg,image/webp" {{#errors.image}}aria-invalid="true"{{/errors.image}} style="font: inherit; font-size: 13px">{{#errors.image}}<p class="ad-err">{{.}}</p>{{/errors.image}}
+                {{#uploaded}}<label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5A5C52"><input type="checkbox" name="resetImage" value="true" {{#form.resetChecked}}checked{{/form.resetChecked}} style="accent-color: #4A6E57">올린 이미지를 지우고 기본 그림(1909년 원본)으로</label>{{/uploaded}}
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-kw" style="font-size: 13px; font-weight: 500">키워드 (쉼표로 구분)</label><input id="ad-kw" name="keywords" type="text" value="{{form.keywords}}" placeholder="예) 희망, 회복, 영감" {{#errors.keywords}}aria-invalid="true"{{/errors.keywords}} style="min-height: 44px; padding: 0 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit; box-sizing: border-box">{{#errors.keywords}}<p class="ad-err">{{.}}</p>{{/errors.keywords}}</div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-up" style="font-size: 13px; font-weight: 500">정방향 해석</label><textarea id="ad-up" name="uprightMeaning" rows="4" placeholder="정방향일 때 보여 줄 해석 문장" {{#errors.uprightMeaning}}aria-invalid="true"{{/errors.uprightMeaning}} style="padding: 10px 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit; resize: vertical">{{form.uprightMeaning}}</textarea>{{#errors.uprightMeaning}}<p class="ad-err">{{.}}</p>{{/errors.uprightMeaning}}</div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-down" style="font-size: 13px; font-weight: 500">역방향 해석</label><textarea id="ad-down" name="reversedMeaning" rows="4" placeholder="역방향일 때 보여 줄 해석 문장" {{#errors.reversedMeaning}}aria-invalid="true"{{/errors.reversedMeaning}} style="padding: 10px 12px; border: 1px solid #C2A68C; border-radius: 4px; background: #FFFFFF; font: inherit; resize: vertical">{{form.reversedMeaning}}</textarea>{{#errors.reversedMeaning}}<p class="ad-err">{{.}}</p>{{/errors.reversedMeaning}}</div>
+          <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #5A5C52">해석의 <strong>첫 문장</strong>이 타로 결과 화면의 큰 한 줄 메시지가 되고, 나머지가 자세한 해석이 돼요. 첫 문장은 짧게 써 주세요.</p>
+          <div style="display: flex; gap: 8px; justify-content: flex-end">
+            <a href="{{cancelUrl}}" style="min-height: 46px; padding: 0 18px; border: 1px solid #2F3D34; border-radius: 4px; background: transparent; color: #2F3D34; display: flex; align-items: center; text-decoration: none; box-sizing: border-box">취소</a>
+            <button type="submit" style="min-height: 46px; padding: 0 22px; border: none; border-radius: 4px; background: #4A6E57; color: #FFFFFF; font: inherit; font-weight: 700">{{#isNew}}추가{{/isNew}}{{^isNew}}저장{{/isNew}}</button>
+          </div>
+          <p role="note" style="margin: 0; font-size: 13px; color: #4A6E57; background: #E9F0EB; padding: 10px 12px; border-radius: 4px">저장하면 목록으로 돌아가며 “카드가 수정되었습니다”가 표시돼요. 정방향·역방향 해석이 비어 있으면 저장되지 않아요.</p>
+        </form>
+      </section>
+      {{/panel}}
+    </div>
+  </main>
+</div>
+<script>
+  // 올리기 전에 브라우저에서 먼저 확인 (서버에서도 다시 검사한다)
+  (function () {
+    var input = document.getElementById('ad-img');
+    if (!input) return;
+    var MAX = 2 * 1024 * 1024;
+    var msg = document.createElement('p');
+    msg.className = 'ad-err';
+    msg.setAttribute('role', 'alert');
+    input.addEventListener('change', function () {
+      var f = input.files[0];
+      var bad = f && (f.size > MAX || !/\.(png|jpe?g|webp)$/i.test(f.name));
+      input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) {
+        msg.textContent = f.size > MAX ? '이미지는 2MB 이하만 올릴 수 있어요.' : 'PNG, JPG, WEBP 이미지만 올릴 수 있어요.';
+        input.insertAdjacentElement('afterend', msg);
+        input.value = '';
+      } else if (msg.parentNode) {
+        msg.remove();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

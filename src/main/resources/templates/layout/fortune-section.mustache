@@ -1,0 +1,22 @@
+{{!
+  신년운세 한 항목 카드 (FortuneSectionView).
+  fortune.mustache 의 목록과, 한 항목을 만든 뒤 돌려주는 fortune-card.mustache 가 같이 쓴다.
+  bodyHtml 은 서버(FortuneText)에서 이스케이프를 마친 HTML 이라 중괄호 세 개(이스케이프 없음)로 출력한다.
+}}
+      <article class="ft-card{{#wide}} wide{{/wide}}" data-key="{{key}}"{{#pending}} data-pending="true" aria-busy="true"{{/pending}} aria-labelledby="ft-{{key}}">
+        <div class="ft-head">
+          <span class="ft-symbol" aria-hidden="true">{{symbol}}</span>
+          <h2 id="ft-{{key}}">{{title}}</h2>
+          <span class="ft-badge">AI 생성 · {{modelLabel}}</span>
+        </div>
+        {{#ready}}
+        <div class="ft-body">{{{bodyHtml}}}</div>
+        {{#hanmadi}}<p class="ft-hanmadi"><span>올해의 한마디</span>{{hanmadi}}</p>{{/hanmadi}}
+        {{/ready}}
+        {{#pending}}
+        <div class="ft-wait" role="status"><span class="ft-spin" aria-hidden="true"></span>풀이를 쓰는 중이에요. 30초~1분쯤 걸려요.</div>
+        {{/pending}}
+        {{#failed}}
+        <div class="ft-fail" role="alert"><p>지금은 풀이를 만들 수 없어요. 잠시 뒤 다시 시도해 주세요.</p><button type="button" class="ft-retry">다시 시도</button></div>
+        {{/failed}}
+      </article>

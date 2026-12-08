@@ -1,0 +1,59 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.2.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-h2console'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-mustache'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	compileOnly 'org.projectlombok:lombok'
+	// 한국 음력(단기력) ↔ 양력 변환용 (DangiCalendar)
+	implementation 'com.ibm.icu:icu4j:77.1'
+	// AI 사주 풀이 (Claude API 공식 Java SDK). API 키는 환경 변수 ANTHROPIC_API_KEY 에서 읽는다
+	implementation 'com.anthropic:anthropic-java:3.3.0'
+	runtimeOnly 'com.h2database:h2'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-mustache-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testCompileOnly 'org.projectlombok:lombok'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// AI 풀이 비교 (Opus vs Haiku): 같은 사주로 두 모델의 풀이를 만들어 docs/ai-compare/ 에 저장
+// 실행: .\gradlew.bat compareAi   (환경 변수 ANTHROPIC_API_KEY 필요, 실제 요금이 조금 나간다)
+tasks.register('compareAi', JavaExec) {
+	group = 'tools'
+	description = 'AI 사주 풀이 비교 (Claude Opus 5.5 vs Haiku 5.5)'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'com.example.unmyeong.tools.AiReadingComparison'
+	workingDir = projectDir
+	defaultCharacterEncoding = 'UTF-8'
+}
+
